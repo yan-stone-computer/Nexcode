@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  font-family="Microsoft YaHei, Arial, sans-serif"
+  data-pptx-master="nexcore_instrument" data-pptx-master-name="Nexcore Instruments"
+  data-pptx-layout="agenda" data-pptx-layout-name="Agenda">
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#0C0D10"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="agenda-paper" x="0" y="0" width="1280" height="720" fill="#F7F8FA"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="agenda-left-index" x="64" y="130" width="4" height="478" fill="#3FBBE0"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="agenda-top-rule" x1="64" y1="88" x2="1216" y2="88" stroke="#CFD5DE" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="agenda-system-label" x="64" y="64" fill="#0A6E92" font-size="12" font-weight="600" letter-spacing="2"
+    font-family="Consolas, Microsoft YaHei, monospace"
+    data-pptx-layer="layout" data-pptx-editable="false">NEXCORE / AGENDA</text>
+  <circle id="agenda-orbit-outer" cx="1084" cy="490" r="154" fill="none" stroke="#CFD5DE" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="agenda-orbit-inner" cx="1084" cy="490" r="88" fill="none" stroke="#3FBBE0" stroke-width="1" stroke-opacity="0.6"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="agenda-title-slot" data-pptx-placeholder="title" data-pptx-bounds="96 112 460 82">
+    <text id="agenda-title-carrier" data-pptx-carrier="true" x="96" y="164" fill="#191C21"
+      font-size="40" font-weight="600">{{PAGE_TITLE}}</text>
+  </g>
+  <g id="agenda-items-slot" data-pptx-placeholder="body" data-pptx-idx="1" data-pptx-bounds="96 220 730 360">
+    <text id="agenda-items-carrier" data-pptx-carrier="true" x="96" y="256" fill="#191C21"
+      font-size="21">{{TOC_ITEM_N_TITLE}}
+{{TOC_ITEM_N_DESC}}</text>
+  </g>
+  <g id="agenda-object-slot" data-pptx-placeholder="object" data-pptx-idx="2" data-pptx-bounds="900 196 260 260">
+    <text id="agenda-object-carrier" data-pptx-carrier="true" x="918" y="232" fill="#596270"
+      font-size="14">{{CONTENT_AREA}}</text>
+  </g>
+  <g id="agenda-page-number-slot" data-pptx-placeholder="slide-number" data-pptx-idx="3" data-pptx-bounds="1120 650 96 28">
+    <text id="agenda-page-number-carrier" data-pptx-carrier="true" x="1216" y="670" text-anchor="end"
+      fill="#6A7380" font-size="12" font-family="Consolas, Microsoft YaHei, monospace">{{PAGE_NUM}}</text>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nexcore Browser Control Test</title>
+  <style>
+    body { max-width: 640px; margin: 48px auto; font: 16px/1.6 system-ui, sans-serif; }
+    label, input, button { display: block; width: 100%; box-sizing: border-box; }
+    input, button { margin: 8px 0 16px; padding: 10px 12px; font: inherit; }
+    #result { min-height: 2em; padding: 12px; background: #eef6ff; }
+  </style>
+</head>
+<body>
+  <h1>Nexcore Browser Control Test</h1>
+  <label for="name">Name</label>
+  <input id="name" name="name" aria-label="Name" autocomplete="off">
+  <button id="submit" type="button" aria-label="Submit">Submit</button>
+  <div id="result" role="status" aria-live="polite"></div>
+  <script>
+    document.querySelector("#submit").addEventListener("click", () => {
+      const name = document.querySelector("#name").value.trim();
+      document.querySelector("#result").textContent = `Hello ${name || "Anonymous"}`;
+    });
+  </script>
+</body>
+</html>

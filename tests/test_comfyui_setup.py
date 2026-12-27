@@ -74,7 +74,7 @@ class ComfyUISetupTests(unittest.TestCase):
 
     def test_docs_require_user_approval_before_install(self):
         skill = (ROOT / "SKILL.md").read_text("utf-8")
-        readme = (ROOT / "README.md").read_text("utf-8")
+        readme = (ROOT / "MULTIMODAL.md").read_text("utf-8")
         guide = (ROOT / "references" / "comfyui-install.md").read_text("utf-8")
         self.assertIn("Ask the user explicitly", skill)
         self.assertIn("explicit **yes**", readme)

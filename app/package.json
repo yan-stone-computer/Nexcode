@@ -1,0 +1,127 @@
+{
+  "name": "nexcorework",
+  "productName": "NexCode",
+  "version": "3.0.0",
+  "nexcoreMobileVersion": "2.5.9",
+  "private": true,
+  "type": "module",
+  "main": "apps/desktop/main.cjs",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types packages/core/server.ts",
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "build:shaders": "node scripts/build-shaders.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test --test-force-exit tests/*.test.ts",
+    "test:free-auto": "node --experimental-strip-types scripts/free-auto-smoke.mjs",
+    "test:vision": "node --experimental-strip-types scripts/vision-real-smoke.mjs",
+    "test:computer:live": "node --experimental-strip-types scripts/computer-live-smoke.mjs",
+    "test:computer:plan": "node --experimental-strip-types scripts/computer-plan-rehearsal.mjs",
+    "test:computer:visual": "node --experimental-strip-types scripts/computer-wrapper-visual-smoke.mjs",
+    "test:shader": "node scripts/shader-smoke.mjs",
+    "test:electron-shader": "electron scripts/electron-webgl-smoke.cjs",
+    "bench": "node --experimental-strip-types tests/bench.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:extensions": "node tests/extensions-ui-smoke.mjs",
+    "test:installer": "node tests/installer-smoke.mjs",
+    "test:startup": "node --test --test-force-exit tests/startup-runtime-smoke.mjs",
+    "test:startup:packaged": "node --test --test-force-exit tests/startup-runtime-smoke.mjs --packaged",
+    "check": "npm run typecheck && npm test && npm run build",
+    "clean:stale": "node scripts/clean-stale.cjs",
+    "desktop": "electron apps/desktop/main.cjs",
+    "desktop:web": "electron apps/desktop/main.cjs --web",
+    "desktop:icon": "node apps/desktop/make-icon.mjs",
+    "web": "node scripts/web.mjs",
+    "web:stop": "node scripts/web.mjs --stop",
+    "mobile:sync": "npm run build && cap sync android",
+    "desktop:pack": "electron-builder --dir && node scripts/make-web-entry.cjs",
+    "desktop:setup": "node --test --test-force-exit tests/startup-runtime-smoke.mjs && electron-builder -c.directories.output=release-pkg/setup && node --test --test-force-exit tests/startup-runtime-smoke.mjs --packaged && node scripts/smoke-packaged.mjs && node scripts/smoke-shell-auth.mjs"
+  },
+  "build": {
+    "appId": "cn.nexcore.work.NexcoreWork.Desktop",
+    "productName": "NexCode",
+    "icon": "apps/desktop/icon.ico",
+    "extraMetadata": {
+      "main": "apps/desktop/main.cjs"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "asar": false,
+    "files": [
+      "apps/desktop/**",
+      "packages/**",
+      "scripts/**",
+      "dist/**",
+      "package.json"
+    ],
+    "win": {
+      "icon": "apps/desktop/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "NexCode",
+      "installerIcon": "apps/desktop/icon.ico",
+      "uninstallerIcon": "apps/desktop/icon.ico",
+      "installerHeaderIcon": "apps/desktop/icon.ico",
+      "installerHeader": "build/nexcode-installer-header.bmp",
+      "installerSidebar": "build/nexcode-installer-sidebar.bmp",
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "language": "2052",
+      "deleteAppDataOnUninstall": false,
+      "perMachine": false,
+      "include": "build/installer.nsh"
+    },
+    "directories": {
+      "output": "release-pkg"
+    }
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.5.3",
+    "@capacitor/core": "^8.5.3",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@paper-design/shaders": "0.0.82",
+    "agent-browser": "0.42.0",
+    "agent-desktop": "1.2.0",
+    "jsqr": "^1.4.0",
+    "lucide-react": "1.45.0",
+    "noise-handshake": "^4.2.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "^6.3.289",
+    "qrcode": "^1.5.4",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "sodium-javascript": "^0.8.0",
+    "web-push": "^3.6.7",
+    "ws": "^8.22.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.4.3",
+    "@types/node": "22.20.2",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/web-push": "^3.6.4",
+    "@types/ws": "^8.18.1",
+    "electron": "^44.10.0",
+    "electron-builder": "^26.15.3",
+    "playwright-core": "^1.63.0",
+    "typescript": "5.9.3",
+    "vite": "^6.4.5"
+  }
+}

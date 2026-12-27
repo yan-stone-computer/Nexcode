@@ -1,0 +1,5 @@
+{"fn":"isAutoRouteEndpoint","args":[{"inputPrice":0,"outputPrice":0,"builtin":true,"model":"anything"}]}
+{"fn":"isAutoRouteEndpoint","args":[{"inputPrice":"0","outputPrice":"0","builtin":false,"model":" AUTO "}]}
+{"fn":"isAutoRouteEndpoint","args":[{"inputPrice":0,"outputPrice":1,"builtin":true,"model":"auto"}]}
+{"fn":"isAutoRouteEndpoint","args":[{"inputPrice":0,"outputPrice":0,"builtin":false,"model":"paid-model"}]}
+{"fn":"isAutoRouteEndpoint","args":[{"inputPrice":null,"outputPrice":0,"builtin":false,"model":"auto"}]}

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  font-family="Microsoft YaHei, Arial, sans-serif"
+  data-pptx-master="nexcore_instrument" data-pptx-master-name="Nexcore Instruments"
+  data-pptx-layout="metrics" data-pptx-layout-name="Metric Evidence">
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#0C0D10"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="metrics-paper" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="metrics-top-band" x="0" y="0" width="1280" height="10" fill="#0C0D10"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="metrics-signal-block" x="64" y="92" width="16" height="72" fill="#3FBBE0"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="metrics-top-rule" x1="104" y1="88" x2="1216" y2="88" stroke="#CFD5DE" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="metrics-system-label" x="104" y="62" fill="#0A6E92" font-size="12" font-weight="600" letter-spacing="2"
+    font-family="Consolas, Microsoft YaHei, monospace"
+    data-pptx-layer="layout" data-pptx-editable="false">NEXCORE / EVIDENCE</text>
+  <line id="metrics-footer-rule" x1="64" y1="648" x2="1216" y2="648" stroke="#E8EBEF" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="metrics-title-slot" data-pptx-placeholder="title" data-pptx-bounds="64 122 1040 78">
+    <text id="metrics-title-carrier" data-pptx-carrier="true" x="64" y="172" fill="#191C21"
+      font-size="38" font-weight="600">{{PAGE_TITLE}}</text>
+  </g>
+  <g id="metrics-key-message-slot" data-pptx-placeholder="subtitle" data-pptx-idx="1" data-pptx-bounds="64 216 960 58">
+    <text id="metrics-key-message-carrier" data-pptx-carrier="true" x="64" y="251" fill="#596270"
+      font-size="20">{{KEY_MESSAGE}}</text>
+  </g>
+  <g id="metric-one-value-slot" data-pptx-placeholder="body" data-pptx-idx="2" data-pptx-bounds="64 326 300 92">
+    <text id="metric-one-value-carrier" data-pptx-carrier="true" x="64" y="394" fill="#0A6E92"
+      font-size="58" font-weight="600" font-family="Consolas, Microsoft YaHei, monospace">{{METRIC_1_VALUE}}</text>
+  </g>
+  <g id="metric-one-label-slot" data-pptx-placeholder="body" data-pptx-idx="3" data-pptx-bounds="64 424 300 52">
+    <text id="metric-one-label-carrier" data-pptx-carrier="true" x="64" y="456" fill="#596270"
+      font-size="16">{{METRIC_1_LABEL}}</text>
+  </g>
+  <g id="metric-two-value-slot" data-pptx-placeholder="body" data-pptx-idx="4" data-pptx-bounds="444 326 300 92">
+    <text id="metric-two-value-carrier" data-pptx-carrier="true" x="444" y="394" fill="#0A6E92"
+      font-size="58" font-weight="600" font-family="Consolas, Microsoft YaHei, monospace">{{METRIC_2_VALUE}}</text>
+  </g>
+  <g id="metric-two-label-slot" data-pptx-placeholder="body" data-pptx-idx="5" data-pptx-bounds="444 424 300 52">
+    <text id="metric-two-label-carrier" data-pptx-carrier="true" x="444" y="456" fill="#596270"
+      font-size="16">{{METRIC_2_LABEL}}</text>
+  </g>
+  <g id="metric-three-value-slot" data-pptx-placeholder="body" data-pptx-idx="6" data-pptx-bounds="824 326 300 92">
+    <text id="metric-three-value-carrier" data-pptx-carrier="true" x="824" y="394" fill="#0A6E92"
+      font-size="58" font-weight="600" font-family="Consolas, Microsoft YaHei, monospace">{{METRIC_3_VALUE}}</text>
+  </g>
+  <g id="metric-three-label-slot" data-pptx-placeholder="body" data-pptx-idx="7" data-pptx-bounds="824 424 300 52">
+    <text id="metric-three-label-carrier" data-pptx-carrier="true" x="824" y="456" fill="#596270"
+      font-size="16">{{METRIC_3_LABEL}}</text>
+  </g>
+  <g id="metrics-source-slot" data-pptx-placeholder="footer" data-pptx-idx="8" data-pptx-bounds="64 664 760 28">
+    <text id="metrics-source-carrier" data-pptx-carrier="true" x="64" y="682" fill="#6A7380" font-size="11"
+      font-family="Consolas, Microsoft YaHei, monospace">{{SOURCE}}</text>
+  </g>
+  <g id="metrics-page-number-slot" data-pptx-placeholder="slide-number" data-pptx-idx="9" data-pptx-bounds="1100 656 116 30">
+    <text id="metrics-page-number-carrier" data-pptx-carrier="true" x="1216" y="680" text-anchor="end"
+      fill="#6A7380" font-size="12" font-family="Consolas, Microsoft YaHei, monospace">{{PAGE_NUM}}</text>
+  </g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="380" viewBox="0 0 800 380" role="img" aria-labelledby="title">
+  <title id="title">NexCode brand lockup and desktop icon previews</title>
+  <defs>
+    <g id="icon">
+      <rect width="96" height="96" rx="23" fill="#121315"/>
+      <path fill="#fff" d="M23 70V26h13l24 27V26h13v44H60L36 43v27H23Z"/>
+    </g>
+  </defs>
+  <rect width="800" height="380" fill="#f6f6f4"/>
+  <g transform="translate(66 76)">
+    <use href="#icon" transform="scale(1.5)"/>
+    <text x="184" y="96" fill="#121315" font-family="Segoe UI,Arial,sans-serif" font-size="74" font-weight="700" letter-spacing="-4">NexCode</text>
+  </g>
+  <path d="M66 260h668" stroke="#dddeda"/>
+  <g transform="translate(66 283)" font-family="Segoe UI,Arial,sans-serif" fill="#515155" font-size="13">
+    <use href="#icon" transform="scale(.5)"/>
+    <text x="60" y="29">48 px</text>
+    <use href="#icon" transform="translate(143 8) scale(.333333)"/>
+    <text x="187" y="29">32 px</text>
+    <use href="#icon" transform="translate(266 12) scale(.25)"/>
+    <text x="302" y="29">24 px</text>
+  </g>
+</svg>

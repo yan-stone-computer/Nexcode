@@ -1,0 +1,510 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": ".",
+  "unit": "packages/context/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "context-rs",
+  "exports": [
+    {
+      "name": "ceilingOf",
+      "file": "packages/context/budget.ts",
+      "line": 19,
+      "params": [
+        {
+          "name": "window",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "policy",
+          "ts_type": "{\n  quotas: Record<(\"prefix\" | \"injection\" | \"session\" | \"input\"), number>;\n  compactionThreshold: number;\n  aggressiveThreshold: number;\n  preserveTailTurns: number;\n  probeFloor: number;\n  maxCompactionRounds: number;\n  cacheMode: (\"system-only\" | \"exclude-tool-results\" | \"none\");\n  goals: {\n  pruneToolResults: boolean;\n  compaction: boolean;\n  structuredNotes: boolean;\n  subagentIsolation: boolean;\n  onDemandRetrieval: boolean;\n};\n}",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "allowanceOf",
+      "file": "packages/context/budget.ts",
+      "line": 23,
+      "params": [
+        {
+          "name": "ceiling",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "policy",
+          "ts_type": "{\n  quotas: Record<(\"prefix\" | \"injection\" | \"session\" | \"input\"), number>;\n  compactionThreshold: number;\n  aggressiveThreshold: number;\n  preserveTailTurns: number;\n  probeFloor: number;\n  maxCompactionRounds: number;\n  cacheMode: (\"system-only\" | \"exclude-tool-results\" | \"none\");\n  goals: {\n  pruneToolResults: boolean;\n  compaction: boolean;\n  structuredNotes: boolean;\n  subagentIsolation: boolean;\n  onDemandRetrieval: boolean;\n};\n}",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "name",
+          "ts_type": "(\"prefix\" | \"injection\" | \"session\" | \"input\")",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "classify",
+      "file": "packages/context/budget.ts",
+      "line": 28,
+      "params": [
+        {
+          "name": "messages",
+          "ts_type": "({ role: \"system\" | \"user\" | \"assistant\" | \"tool\"; content: string | ({ type: \"text\"; text: string } | { type: \"image_url\"; image_url: { url: string } })[] | null; tool_calls?: { id: string; type: \"function\"; function: { name: string; arguments: string } }[]; tool_call_id?: string })[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Record<(\"prefix\" | \"injection\" | \"session\" | \"input\"), number[]>",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "measure",
+      "file": "packages/context/budget.ts",
+      "line": 55,
+      "params": [
+        {
+          "name": "messages",
+          "ts_type": "({ role: \"system\" | \"user\" | \"assistant\" | \"tool\"; content: string | ({ type: \"text\"; text: string } | { type: \"image_url\"; image_url: { url: string } })[] | null; tool_calls?: { id: string; type: \"function\"; function: { name: string; arguments: string } }[]; tool_call_id?: string })[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "toolsTokens",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "window",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "policy",
+          "ts_type": "{\n  quotas: Record<(\"prefix\" | \"injection\" | \"session\" | \"input\"), number>;\n  compactionThreshold: number;\n  aggressiveThreshold: number;\n  preserveTailTurns: number;\n  probeFloor: number;\n  maxCompactionRounds: number;\n  cacheMode: (\"system-only\" | \"exclude-tool-results\" | \"none\");\n  goals: {\n  pruneToolResults: boolean;\n  compaction: boolean;\n  structuredNotes: boolean;\n  subagentIsolation: boolean;\n  onDemandRetrieval: boolean;\n};\n}",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "actions",
+          "ts_type": "string[]",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "{\n  window: number; ceiling: number; tokens: number; estimatedTokens: number; tools: number;\n  ratio: number; overflow: number; blocks: { name: (\"prefix\" | \"injection\" | \"session\" | \"input\"); label: string; quota: number; allowance: number; tokens: number; items: { label: string; tokens: number; ref: string }[] }[]; actions: string[]; cache: (\"system-only\" | \"exclude-tool-results\" | \"none\"); estimated: true;\n}",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "overBudget",
+      "file": "packages/context/budget.ts",
+      "line": 74,
+      "params": [
+        {
+          "name": "report",
+          "ts_type": "{\n  window: number; ceiling: number; tokens: number; estimatedTokens: number; tools: number;\n  ratio: number; overflow: number; blocks: { name: (\"prefix\" | \"injection\" | \"session\" | \"input\"); label: string; quota: number; allowance: number; tokens: number; items: { label: string; tokens: number; ref: string }[] }[]; actions: string[]; cache: (\"system-only\" | \"exclude-tool-results\" | \"none\"); estimated: true;\n}",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "pruneToolResults",
+      "file": "packages/context/budget.ts",
+      "line": 109,
+      "params": [
+        {
+          "name": "messages",
+          "ts_type": "({ role: \"system\" | \"user\" | \"assistant\" | \"tool\"; content: string | ({ type: \"text\"; text: string } | { type: \"image_url\"; image_url: { url: string } })[] | null; tool_calls?: { id: string; type: \"function\"; function: { name: string; arguments: string } }[]; tool_call_id?: string })[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "keep",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        },
+        {
+          "name": "protect",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "{ count: number; freed: number; protected: number; calls: number }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "extractRetention",
+      "file": "packages/context/compact.ts",
+      "line": 46,
+      "params": [
+        {
+          "name": "messages",
+          "ts_type": "({ role: \"system\" | \"user\" | \"assistant\" | \"tool\"; content: string | ({ type: \"text\"; text: string } | { type: \"image_url\"; image_url: { url: string } })[] | null; tool_calls?: { id: string; type: \"function\"; function: { name: string; arguments: string } }[]; tool_call_id?: string })[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "options",
+          "ts_type": "{ input: string; steps?: string[] }",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{\n  goals: string[]; facts: string[]; decisions: string[]; open: string[];\n  artifacts: string[]; steps: string[]; constraints: string[];\n}",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "mergeRetention",
+      "file": "packages/context/compact.ts",
+      "line": 70,
+      "params": [
+        {
+          "name": "previous",
+          "ts_type": "{\n  goals: string[]; facts: string[]; decisions: string[]; open: string[];\n  artifacts: string[]; steps: string[]; constraints: string[];\n} | null",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "next",
+          "ts_type": "{\n  goals: string[]; facts: string[]; decisions: string[]; open: string[];\n  artifacts: string[]; steps: string[]; constraints: string[];\n}",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{\n  goals: string[]; facts: string[]; decisions: string[]; open: string[];\n  artifacts: string[]; steps: string[]; constraints: string[];\n}",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isRetentionEmpty",
+      "file": "packages/context/compact.ts",
+      "line": 84,
+      "params": [
+        {
+          "name": "retention",
+          "ts_type": "{\n  goals: string[]; facts: string[]; decisions: string[]; open: string[];\n  artifacts: string[]; steps: string[]; constraints: string[];\n}",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "renderRetention",
+      "file": "packages/context/compact.ts",
+      "line": 87,
+      "params": [
+        {
+          "name": "retention",
+          "ts_type": "{\n  goals: string[]; facts: string[]; decisions: string[]; open: string[];\n  artifacts: string[]; steps: string[]; constraints: string[];\n}",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "round",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "refs",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "probeItems",
+      "file": "packages/context/compact.ts",
+      "line": 100,
+      "params": [
+        {
+          "name": "dropped",
+          "ts_type": "({ role: \"system\" | \"user\" | \"assistant\" | \"tool\"; content: string | ({ type: \"text\"; text: string } | { type: \"image_url\"; image_url: { url: string } })[] | null; tool_calls?: { id: string; type: \"function\"; function: { name: string; arguments: string } }[]; tool_call_id?: string })[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{ label: string; key: string }[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "probeCheck",
+      "file": "packages/context/compact.ts",
+      "line": 118,
+      "params": [
+        {
+          "name": "items",
+          "ts_type": "{ label: string; key: string }[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "text",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "floor",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{ total: number; kept: number; rate: number; missing: string[]; passed: boolean }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "ensureSafety",
+      "file": "packages/context/governor.ts",
+      "line": 35,
+      "params": [
+        {
+          "name": "injection",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "safety",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{ injection: string[]; restored: boolean }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "govern",
+      "file": "packages/context/governor.ts",
+      "line": 45,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "({\n  messages: ({ role: \"system\" | \"user\" | \"assistant\" | \"tool\"; content: string | ({ type: \"text\"; text: string } | { type: \"image_url\"; image_url: { url: string } })[] | null; tool_calls?: { id: string; type: \"function\"; function: { name: string; arguments: string } }[]; tool_call_id?: string })[];\n  injection: string[];\n  safety: string;\n  toolsTokens: number;\n  window: number;\n  policy: {\n  quotas: Record<(\"prefix\" | \"injection\" | \"session\" | \"input\"), number>;\n  compactionThreshold: number;\n  aggressiveThreshold: number;\n  preserveTailTurns: number;\n  probeFloor: number;\n  maxCompactionRounds: number;\n  cacheMode: (\"system-only\" | \"exclude-tool-results\" | \"none\");\n  goals: {\n  pruneToolResults: boolean;\n  compaction: boolean;\n  structuredNotes: boolean;\n  subagentIsolation: boolean;\n  onDemandRetrieval: boolean;\n};\n};\n  previous: {\n  goals: string[]; facts: string[]; decisions: string[]; open: string[];\n  artifacts: string[]; steps: string[]; constraints: string[];\n} | null;\n  input: string;\n  steps: string[];\n  round: number;\n  refs?: string[];\n  forceCompact?: boolean;\n  trigger?: \"budget\" | \"model\";\n})",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "({\n  messages: ({ role: \"system\" | \"user\" | \"assistant\" | \"tool\"; content: string | ({ type: \"text\"; text: string } | { type: \"image_url\"; image_url: { url: string } })[] | null; tool_calls?: { id: string; type: \"function\"; function: { name: string; arguments: string } }[]; tool_call_id?: string })[]; injection: string[]; report: {\n  window: number; ceiling: number; tokens: number; estimatedTokens: number; tools: number;\n  ratio: number; overflow: number; blocks: { name: (\"prefix\" | \"injection\" | \"session\" | \"input\"); label: string; quota: number; allowance: number; tokens: number; items: { label: string; tokens: number; ref: string }[] }[]; actions: string[]; cache: (\"system-only\" | \"exclude-tool-results\" | \"none\"); estimated: true;\n}; actions: string[];\n  pruned: { count: number; freed: number }; compaction: ({\n  round: number; trigger: \"budget\" | \"model\"; retention: {\n  goals: string[]; facts: string[]; decisions: string[]; open: string[];\n  artifacts: string[]; steps: string[]; constraints: string[];\n}; text: string; probe: { total: number; kept: number; rate: number; missing: string[]; passed: boolean };\n  before: number; after: number; freed: number; dropped: number; refs: string[]; blockedReason: string;\n}) | null; rejected: string;\n})",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "composePrefix",
+      "file": "packages/context/layout.ts",
+      "line": 43,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "({\n  agent: { role: string; instructions: string };\n  workspace: string;\n  network: boolean;\n  skillIndex: string;\n  skillBody: string;\n  memory: string[];\n  /**\n   * 工作区里 `.NexcoreWork/memory.md` 的内容：这个项目的长期约定与事实。\n   * 可选：调用方没读项目记忆（或那个目录还没有）时不传，不影响其余段落。\n   */\n  project?: string;\n  citations: {\n  id: string;\n  docId: string;\n  title: string;\n  text: string;\n  position: number;\n  score: number;\n  source?: \"xerj\";\n  index?: string;\n  path?: string;\n  line?: number;\n  license?: string;\n  licenseWarning?: string;\n}[];\n  /** 可派发的子智能体名册（形如「@代码审核员（独立代码审核）」）。空则这一段不注入。 */\n  agents?: string;\n  safety: { budget: number; maxSteps: number; maxToolCalls: number; toolLoading: \"all\" | \"lazy\"; /** 命令执行是否已开启（默认关闭，见设置里的说明）。 */ shell: boolean };\n})",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "composeSafety",
+      "file": "packages/context/layout.ts",
+      "line": 83,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "({\n  agent: { role: string; instructions: string };\n  workspace: string;\n  network: boolean;\n  skillIndex: string;\n  skillBody: string;\n  memory: string[];\n  /**\n   * 工作区里 `.NexcoreWork/memory.md` 的内容：这个项目的长期约定与事实。\n   * 可选：调用方没读项目记忆（或那个目录还没有）时不传，不影响其余段落。\n   */\n  project?: string;\n  citations: {\n  id: string;\n  docId: string;\n  title: string;\n  text: string;\n  position: number;\n  score: number;\n  source?: \"xerj\";\n  index?: string;\n  path?: string;\n  line?: number;\n  license?: string;\n  licenseWarning?: string;\n}[];\n  /** 可派发的子智能体名册（形如「@代码审核员（独立代码审核）」）。空则这一段不注入。 */\n  agents?: string;\n  safety: { budget: number; maxSteps: number; maxToolCalls: number; toolLoading: \"all\" | \"lazy\"; /** 命令执行是否已开启（默认关闭，见设置里的说明）。 */ shell: boolean };\n})",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "composeInjection",
+      "file": "packages/context/layout.ts",
+      "line": 99,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "({\n  agent: { role: string; instructions: string };\n  workspace: string;\n  network: boolean;\n  skillIndex: string;\n  skillBody: string;\n  memory: string[];\n  /**\n   * 工作区里 `.NexcoreWork/memory.md` 的内容：这个项目的长期约定与事实。\n   * 可选：调用方没读项目记忆（或那个目录还没有）时不传，不影响其余段落。\n   */\n  project?: string;\n  citations: {\n  id: string;\n  docId: string;\n  title: string;\n  text: string;\n  position: number;\n  score: number;\n  source?: \"xerj\";\n  index?: string;\n  path?: string;\n  line?: number;\n  license?: string;\n  licenseWarning?: string;\n}[];\n  /** 可派发的子智能体名册（形如「@代码审核员（独立代码审核）」）。空则这一段不注入。 */\n  agents?: string;\n  safety: { budget: number; maxSteps: number; maxToolCalls: number; toolLoading: \"all\" | \"lazy\"; /** 命令执行是否已开启（默认关闭，见设置里的说明）。 */ shell: boolean };\n})",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "compacted",
+          "ts_type": "string",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "joinInjection",
+      "file": "packages/context/layout.ts",
+      "line": 118,
+      "params": [
+        {
+          "name": "paragraphs",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "droppableRank",
+      "file": "packages/context/layout.ts",
+      "line": 121,
+      "params": [
+        {
+          "name": "paragraph",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "shrinkInjection",
+      "file": "packages/context/layout.ts",
+      "line": 135,
+      "params": [
+        {
+          "name": "paragraphs",
+          "ts_type": "string[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{ paragraphs: string[]; dropped: string[] }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "cacheHint",
+      "file": "packages/context/layout.ts",
+      "line": 154,
+      "params": [
+        {
+          "name": "mode",
+          "ts_type": "(\"system-only\" | \"exclude-tool-results\" | \"none\")",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "normalizePolicy",
+      "file": "packages/context/types.ts",
+      "line": 82,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{\n  quotas: Record<(\"prefix\" | \"injection\" | \"session\" | \"input\"), number>;\n  compactionThreshold: number;\n  aggressiveThreshold: number;\n  preserveTailTurns: number;\n  probeFloor: number;\n  maxCompactionRounds: number;\n  cacheMode: (\"system-only\" | \"exclude-tool-results\" | \"none\");\n  goals: {\n  pruneToolResults: boolean;\n  compaction: boolean;\n  structuredNotes: boolean;\n  subagentIsolation: boolean;\n  onDemandRetrieval: boolean;\n};\n}",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}

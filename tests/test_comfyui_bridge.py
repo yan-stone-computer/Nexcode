@@ -25,7 +25,7 @@ def load_bridge():
 class ComfyUIBridgeTests(unittest.TestCase):
     def test_skill_and_readme_route_local_generation(self):
         skill = (ROOT / "SKILL.md").read_text("utf-8")
-        readme = (ROOT / "README.md").read_text("utf-8")
+        readme = (ROOT / "MULTIMODAL.md").read_text("utf-8")
         env_example = (ROOT / ".env.example").read_text("utf-8")
         self.assertIn("comfyui_local.py", skill)
         self.assertIn("Local text/image → image", skill)

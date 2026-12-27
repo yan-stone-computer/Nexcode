@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  font-family="Microsoft YaHei, Arial, sans-serif"
+  data-pptx-master="nexcore_instrument" data-pptx-master-name="Nexcore Instruments"
+  data-pptx-layout="section" data-pptx-layout-name="Section Header">
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#0C0D10"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="section-top-rule" x1="64" y1="82" x2="1216" y2="82" stroke="#282E38" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="section-system-label" x="64" y="58" fill="#7FD5F0" font-size="12" font-weight="600" letter-spacing="2"
+    font-family="Consolas, Microsoft YaHei, monospace"
+    data-pptx-layer="layout" data-pptx-editable="false">NEXCORE / SECTION</text>
+  <rect id="section-signal-bar" x="64" y="214" width="8" height="250" fill="#3FBBE0"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="section-orbit-outer" cx="1020" cy="350" r="188" fill="none" stroke="#282E38" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="section-orbit-inner" cx="1020" cy="350" r="118" fill="none" stroke="#3FBBE0" stroke-width="1" stroke-opacity="0.45"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="section-orbit-dot" cx="1020" cy="232" r="5" fill="#72D297"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="section-number-slot" data-pptx-placeholder="body" data-pptx-idx="1" data-pptx-bounds="96 188 280 180">
+    <text id="section-number-carrier" data-pptx-carrier="true" x="100" y="312" fill="#3FBBE0"
+      font-size="132" font-weight="500" font-family="Consolas, Microsoft YaHei, monospace">{{CHAPTER_NUM}}</text>
+  </g>
+  <g id="section-title-slot" data-pptx-placeholder="title" data-pptx-idx="2" data-pptx-bounds="96 346 760 106">
+    <text id="section-title-carrier" data-pptx-carrier="true" x="100" y="408" fill="#F2F4F8"
+      font-size="50" font-weight="600">{{CHAPTER_TITLE}}</text>
+  </g>
+  <g id="section-description-slot" data-pptx-placeholder="body" data-pptx-idx="3" data-pptx-bounds="96 470 720 78">
+    <text id="section-description-carrier" data-pptx-carrier="true" x="100" y="510" fill="#B3BCCB"
+      font-size="21">{{CHAPTER_DESC}}</text>
+  </g>
+  <g id="section-page-number-slot" data-pptx-placeholder="slide-number" data-pptx-idx="4" data-pptx-bounds="1100 642 116 30">
+    <text id="section-page-number-carrier" data-pptx-carrier="true" x="1216" y="666" text-anchor="end"
+      fill="#939EAF" font-size="12" font-family="Consolas, Microsoft YaHei, monospace">{{PAGE_NUM}}</text>
+  </g>
+</svg>

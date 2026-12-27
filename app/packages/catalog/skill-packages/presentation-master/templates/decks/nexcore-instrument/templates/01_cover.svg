@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720"
+  font-family="Microsoft YaHei, Arial, sans-serif"
+  data-pptx-master="nexcore_instrument" data-pptx-master-name="Nexcore Instruments"
+  data-pptx-layout="cover" data-pptx-layout-name="Cover">
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#0C0D10"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="cover-top-rule" x="64" y="58" width="1152" height="1" fill="#282E38"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="cover-orbit-outer" cx="1060" cy="270" r="178" fill="none" stroke="#282E38" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="cover-orbit-inner" cx="1060" cy="270" r="112" fill="none" stroke="#3FBBE0" stroke-width="1" stroke-opacity="0.48"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="cover-orbit-core" cx="1060" cy="270" r="10" fill="#3FBBE0"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="cover-orbit-satellite" cx="1172" cy="270" r="5" fill="#72D297"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="cover-system-label" x="64" y="46" fill="#7FD5F0" font-size="12" font-weight="600" letter-spacing="2"
+    font-family="Consolas, Microsoft YaHei, monospace"
+    data-pptx-layer="layout" data-pptx-editable="false">NEXCORE / PRESENTATION SYSTEM</text>
+  <text id="cover-status-label" x="1050" y="676" fill="#939EAF" font-size="11" letter-spacing="1.4"
+    font-family="Consolas, Microsoft YaHei, monospace"
+    data-pptx-layer="layout" data-pptx-editable="false">SYSTEM READY</text>
+  <circle id="cover-status-dot" cx="1034" cy="672" r="3" fill="#72D297"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="cover-signal-bar" x="64" y="250" width="8" height="176" fill="#3FBBE0"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <g id="cover-title-slot" data-pptx-placeholder="title" data-pptx-bounds="104 236 760 170">
+    <text id="cover-title-carrier" data-pptx-carrier="true" x="104" y="318" fill="#F2F4F8"
+      font-size="64" font-weight="600" letter-spacing="-1">{{TITLE}}</text>
+  </g>
+  <g id="cover-subtitle-slot" data-pptx-placeholder="subtitle" data-pptx-idx="1" data-pptx-bounds="104 420 720 86">
+    <text id="cover-subtitle-carrier" data-pptx-carrier="true" x="104" y="466" fill="#B3BCCB"
+      font-size="25">{{SUBTITLE}}</text>
+  </g>
+  <g id="cover-author-slot" data-pptx-placeholder="body" data-pptx-idx="2" data-pptx-bounds="104 534 440 44">
+    <text id="cover-author-carrier" data-pptx-carrier="true" x="104" y="561" fill="#F2F4F8"
+      font-size="17" font-weight="500">{{AUTHOR}}</text>
+  </g>
+  <g id="cover-date-slot" data-pptx-placeholder="date" data-pptx-idx="3" data-pptx-bounds="104 580 320 30">
+    <text id="cover-date-carrier" data-pptx-carrier="true" x="104" y="602" fill="#939EAF" font-size="13"
+      font-family="Consolas, Microsoft YaHei, monospace">{{DATE}}</text>
+  </g>
+  <g id="cover-copyright-slot" data-pptx-placeholder="footer" data-pptx-idx="4" data-pptx-bounds="64 650 520 34">
+    <text id="cover-copyright-carrier" data-pptx-carrier="true" x="64" y="675" fill="#939EAF" font-size="12"
+      font-family="Consolas, Microsoft YaHei, monospace">{{COPYRIGHT}}</text>
+  </g>
+</svg>

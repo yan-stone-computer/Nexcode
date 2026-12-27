@@ -1,0 +1,91 @@
+NexcoreWork 第三方组件与资源说明
+================================
+
+本文件列出 NexcoreWork 分发物中包含的第三方软件组件及其许可。完整清单（含使用方式、
+关键许可义务与自主开发边界）见 docs/竞赛/02-开源及第三方资源使用清单.md。
+
+运行时依赖（随安装包分发）
+--------------------------
+  electron 44.3.0                      MIT License          https://github.com/electron/electron
+  react / react-dom 19.3.0             MIT License          https://react.dev
+  @modelcontextprotocol/sdk 1.30.0     MIT License          https://modelcontextprotocol.io
+  lucide-react 1.45.0                  ISC License          https://lucide.dev
+  pdf-lib 1.17.1                       MIT License          https://pdf-lib.js.org
+  pdfjs-dist 6.3.289                   Apache License 2.0   https://mozilla.github.io/pdf.js/
+  NexcoreCtrlComputer 0.2.0            MIT License          https://github.com/yan-stone-computer/NexcoreCtrlComputer
+  agent-desktop 1.2.0                  Apache License 2.0   https://github.com/vercel-labs/agent-desktop
+  agent-browser 0.42.0                 Apache License 2.0   https://github.com/vercel-labs/agent-browser
+
+随安装包分发的第三方内容
+--------------------------
+  ponytail（「极简编码」方法论文本，中文改写） MIT License  https://github.com/DietrichGebert/ponytail
+    用途：作为内置技能文本随包分发（packages/catalog/skills/code-ponytail.md），并在系统提示里固定为默认开发范式。
+    义务：保留版权与许可声明——已在技能文件 frontmatter 的 author 字段与本清单中标注。
+  open-code-review（「代码审核」方法论文本，中文改写） Apache License 2.0  https://github.com/alibaba/open-code-review
+    用途：作为内置技能文本随包分发（packages/catalog/skills/code-review-ocr.md），并作为「代码审核员」
+          智能体与内置工具 builtin_review_rules（审核规则清单）的方法来源。
+    义务：保留版权与许可声明——已在技能文件 frontmatter 的 author 字段与本清单中标注。
+    范围：只改写方法与规则**类别**的中文表述，**未复制上游任何代码或二进制**（不含其 Go 可执行文件）。
+  DeerFlow 2.0（super-agent harness 架构思路） MIT License  https://github.com/bytedance/deer-flow
+    用途：主智能体、隔离/快照式子智能体、技能/MCP/沙箱与执行轨迹的设计参考。
+    范围：当前在 NexcoreWork 已有运行时上独立实现；未复制上游 Python/TypeScript 源码。
+  EvoFlow（Plan/Goal、智能体团队与工作流治理思路） PolyForm Noncommercial 1.0.0
+    https://github.com/EvovexAI/EvoFlow
+    范围：仅作为产品与流程设计参考，**未复制其源码**；商用实现不依赖该项目代码。
+  NexcoreCtrlComputer（语义电脑控制运行时）
+    用途：作为 Computer Ctrl 的本地控制架构随包分发，源码位于 packages/ctrlcomputer。
+    许可：MIT License；原许可与 NOTICE 原样保留在 packages/ctrlcomputer。
+    义务：保留版权与许可声明；本产品只修改适配层、权限门控与 UI，不改变上游许可归属。
+  Windows-MCP（Windows 桌面能力与交互语义参考） MIT License
+    https://github.com/CursorTouch/Windows-MCP
+    用途：Computer Ctrl 的 Windows 清单、窗口管理、剪贴板与验证语义参考。
+    范围：NexcoreWork 将所需能力吸收到自己的统一控制协议中，不启动第二个 MCP 服务，
+          不向模型暴露上游工具名；未复制 Windows-MCP 的 Python 服务实现或二进制依赖。
+    义务：保留上游版权与 MIT 许可声明。
+  freefall（语音与屏幕驱动的电脑操控智能体） MIT License
+    https://github.com/walidboulanouar/freefall
+    Copyright (c) 2026 Freefall contributors
+    用途：电脑规划模式（builtin_computer 的 mode=plan）的设计来源——逐行命令语法与流式解析、
+          即时指令、四级安全闸（硬拒绝、必确认组合键、风险打分、名称下限）、「判断 / 选择 / 打分」
+          决策契约与离线启发式、屏幕变化门控、六段计时、输入内容只记长度与种类。
+    范围：按其设计在 NexcoreWork 自己的 Node / TypeScript 栈里重新实现，代码位于
+          packages/ctrlcomputer/src 的 grammar、instant、decide、decide-local、gate、frames、png、
+          timing、typed-text、keys、plan、planner-prompt；不引入上游的 Python / Swift / Go / Rust
+          运行时，不向模型暴露上游工具名。安全闸保留了上游文档化的规则结构，但上游针对规避手法的
+          整套文本归一化（引号、转义码、heredoc、编码的 PowerShell 参数）这里只覆盖基础形式。
+          上游的 macOS 应用、Go 原生服务、iOS / Android 客户端、Rust 客户端未纳入。
+    义务：保留上游版权与 MIT 许可声明。
+  alma（外部智能体 harness 与群集编排的设计参考） MIT License
+    https://github.com/yetone/alma
+    Copyright (c) 2025-2026 yetone
+    用途：外部编码智能体接入（ACP）、主导者与群集看板、开放接口与线程状态账本的设计参考，
+          按阶段吸收进 NexcoreWork 已有的运行时。
+    范围：只参考协议与流程设计并独立实现；未复制上游 TypeScript / Go / Swift / Kotlin 源码，
+          未分发其二进制。
+    义务：保留上游版权与 MIT 许可声明。
+
+构建与测试工具（不随安装包分发）
+--------------------------------
+  vite 6.4.3                           MIT License          https://vite.dev
+  electron-builder 26.15.3             MIT License          https://github.com/electron-userland/electron-builder
+  typescript 5.9.3                     Apache License 2.0   https://www.typescriptlang.org
+  playwright-core 1.63.0               Apache License 2.0   https://playwright.dev
+  @types/node 22.20.2                  MIT License          https://github.com/DefinitelyTyped/DefinitelyTyped
+  @types/react 19.3.0                  MIT License          https://github.com/DefinitelyTyped/DefinitelyTyped
+  @types/react-dom 19.3.0              MIT License          https://github.com/DefinitelyTyped/DefinitelyTyped
+
+随 Electron 分发的 Chromium 与 Node.js 运行时的许可文件原样保留在安装目录中
+（LICENSE.electron.txt、LICENSES.chromium.html）。
+
+不随包分发的资源
+----------------
+  * 界面字体（HarmonyOS Sans SC / MiSans / PingFang SC / Microsoft YaHei / JetBrains Mono 等）
+    只按名称引用系统字体，未内嵌任何字体文件，因此不涉及字体再分发。
+  * 模型服务为第三方在线服务。产品内置硅基流动的三个免费模型端点（2 个对话 + 1 个语音识别），
+    源码里有一把**仅指向该免费端点**的出厂密钥（可吊销替换，也可在 .env 里换成自己的）；其余端点由使用者自备 API Key：
+    产品不再内置任何模型端点，模型页提供的是「免费额度」预设（地址与申请入口），
+    密钥由使用者申请后填写，保存在本机数据目录的 .env 明文文件里（仅当前用户可读），
+    程序启动时读入内存、退出即释放，不回显、不进导出。免费模型清单见
+    docs/免费模型申请清单.md。
+
+天枢序列团队自主开发的全部源码以 MIT 许可发布，详见 LICENSE。

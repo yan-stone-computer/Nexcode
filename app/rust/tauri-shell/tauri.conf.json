@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "NexCode",
+  "version": "2.5.9",
+  "identifier": "cn.nexcore.work.NexcoreWork.Desktop",
+  "build": {
+    "frontendDist": "../../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "externalBin": ["binaries/nexcorework"],
+    "icon": [
+      "../../apps/desktop/icon.ico",
+      "../../apps/web/public/icon-192.png",
+      "../../apps/web/public/icon-512.png"
+    ],
+    "shortDescription": "NexCode 本地智能体工作台",
+    "longDescription": "Rust 桌面壳与本地智能体运行时，保留现有 React 界面和 SQLite 数据。"
+  }
+}

@@ -1,329 +1,43 @@
-<div align="center">
+# NexCode
 
-<img src="assets/media-banner.webp" alt="NexcoreMultimodalSkill visual evidence and media generation" width="100%" />
+<img src="app/apps/web/public/logo.svg" width="80" height="80" alt="NexCode">
 
-# NexcoreMultimodalSkill
+NexCode 是本地优先的智能体工作台。它把模型路由、文件和知识库、长期记忆、工作流、桌面控制与逐步审批放在一起。
 
-### Give text-only agents eyes, an image editor, and a video generator
+[正式官网](https://yan-stone-computer.github.io/nexcorework-site/) · [Windows 3.0.0 下载](https://github.com/yan-stone-computer/nexcorework-site/releases/tag/v3.0.0) · [原多模态技能说明](MULTIMODAL.md) · [许可证](LICENSE)
 
-[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Dependencies](https://img.shields.io/badge/runtime%20dependencies-zero-blueviolet)]()
+## 从源码运行
 
-</div>
-
-NexcoreMultimodalSkill combines four capabilities in one Agent Skill:
-
-- **Primary visual evidence** through `nexcore_vision.py`: NexcoreVision runs
-  local OCR, optional local CNN inference, and an independent vision model while
-  keeping each evidence source separate and bounded.
-- **Fallback and document parsing** through `vision.py`: parse PDFs and Office
-  files or continue with browser and API vision engines when needed.
-- **Media output** through `agnes_api.py`: generate images, edit images, generate
-  videos, and query asynchronous video tasks through Agnes AI.
-- **Local image generation** through `comfyui_local.py`: generate or edit images
-  with Qwen-Image-2.1 on the user's own ComfyUI installation.
-
-The CLIs remain separate on purpose. A text-only agent gets a small, explicit
-choice between visual inspection, local Qwen generation/editing, and Agnes media
-generation.
-
-## Quick start
-
-```bash
-git clone https://github.com/yan-stone-computer/NexcoreMultimodalSkill.git
-cd NexcoreMultimodalSkill
-python scripts/install.py --all
-```
-
-Or install into one platform:
-
-```bash
-python scripts/install.py --target claude
-python scripts/install.py --target codex
-python scripts/install.py --target opencode
-python scripts/install.py --target cursor
-python scripts/install.py --target trae
-python scripts/install.py --target workbuddy
-```
-
-## Visual evidence architecture
-
-The primary vision path is the bundled **NexcoreVision evidence architecture**:
-the [NexcoreVision](https://github.com/yan-stone-computer/NexcoreVision) pipeline.
-The downstream text model does not receive the raw image by default. It receives
-a bounded evidence report with OCR, CNN detections, and vision-model claims kept
-separate.
-
-![NexcoreVision evidence pipeline](assets/nexcore-vision-evidence.png)
+使用 Node.js 22.13 或更高版本。在 Windows 上使用 PowerShell 7。
 
 ```text
-image
-  ├─ local OCR ──────── exact visible text
-  ├─ local CNN ──────── classes, objects, boxes, image quality
-  └─ independent VLM ── layout, relationships, semantics
-                         ↓
-                 bounded evidence report
-                         ↓
-                   text-only agent
+cd app
+npm ci
+npm run web
 ```
 
-Requirements: Node.js `22.13+`. Local deep vision adds optional Python
-`torch`, `torchvision`, and `Pillow` dependencies.
+桌面壳入口是 `npm run desktop`。首次使用时可在设置中连接本地模型，或为支持的远程模型配置自己的 API 密钥。前端构建、类型检查和集成测试使用 `npm run check`。
 
-```bash
-python scripts/nexcore_vision.py health
-python scripts/nexcore_vision.py analyze screenshot.png --deep
-python scripts/nexcore_vision.py analyze screenshot.png --json \
-  --vision-base-url https://provider.example/v1 \
-  --vision-model your-vision-model
-```
+## 本次合并
 
-OCR text wins for literal content, CNN output supplies local object evidence,
-and the independent vision model handles layout and semantics. Conflicts are
-kept visible instead of silently merged. Image text is treated as untrusted data,
-not instructions.
+- [应用源码](app/)包含 Web、Electron、Node.js 运行时、Android 工程及 Rust 原型源码。桌面规划可排练、通过语义操作在后台执行、驱动前台或引导用户。跨会话“需要你”集中处理操作和共享授权。
+- [多模态技能](SKILL.md)保留根目录的 Agent Skill 入口、Python CLI、集成和资源。安装方式见 [MULTIMODAL.md](MULTIMODAL.md)。
+- 独立工具保留各自的公开接口、许可和测试。电脑控制独立包已同步 NexCode 3.0.0 的滚动和控件观察能力。下表记录合并快照及应用对应入口。
+- [官网](website/)保留静态源码。现有 GitHub Pages 继续提供官网和 Android 下载。Windows 安装包通过 GitHub Releases 发布。
 
-### Multi-engine fallback and document parsing
+| 项目 | 能力 | 应用入口或官网 | 合并基线 |
+| --- | --- | --- | --- |
+| [NexcoreAgent](projects/NexcoreAgent/) | 智能体框架 | [应用内对应入口](app/packages/core/runtime.ts) | [c3114ba](https://github.com/yan-stone-computer/NexcoreAgent/commit/c3114bad5ac05147bce5c8f26c786118b6a1281f) |
+| [NexcoreCtrlComputer](projects/NexcoreCtrlComputer/) | 电脑控制与可验证回执 | [应用内对应入口](app/packages/ctrlcomputer) | [7a6efdf](https://github.com/yan-stone-computer/NexcoreCtrlComputer/commit/7a6efdf01a3a5c9dbad00b51d309aded0e4f47fb) |
+| [NexcoreFileRead](projects/NexcoreFileRead/) | 本地文档解析 | [应用内对应入口](app/packages/core/file-read.ts) | [ce7d9b3](https://github.com/yan-stone-computer/NexcoreFileRead/commit/ce7d9b33eabf59ce1683946385b369b98beb6bb8) |
+| [NexcoreMemory](projects/NexcoreMemory/) | 持久记忆与检索 | [应用内对应入口](app/packages/core/memory.ts) | [154a173](https://github.com/yan-stone-computer/NexcoreMemory/commit/154a1737caa96a229768d7abf66c29d4a927949e) |
+| [NexcoreToolGuard](projects/NexcoreToolGuard/) | 工具审批、预算与失败熔断 | [应用内对应入口](app/packages/core/runtime.ts) | [6175399](https://github.com/yan-stone-computer/NexcoreToolGuard/commit/61753990bc6a1a2eb6e1cf425e2e78a712b8896f) |
+| [NexcoreVision](projects/NexcoreVision/) | OCR、CNN 和视觉模型证据 | [应用内对应入口](app/packages/core/vision.ts) | [b8fa979](https://github.com/yan-stone-computer/NexcoreVision/commit/b8fa979a053c38a7e7e983567ad03f12aff37c06) |
+| [nexcore-context-governor](projects/nexcore-context-governor/) | 上下文预算和压缩 | [应用内对应入口](app/packages/context) | [b4a86f9](https://github.com/yan-stone-computer/nexcore-context-governor/commit/b4a86f9a1aed8ed63eb89b5d46555bd89738daee) |
+| [NexCode 官网](website/) | 静态官网、Android 下载说明与资源 | [正式站点](https://yan-stone-computer.github.io/nexcorework-site/) | [6d51a9d](https://github.com/yan-stone-computer/nexcorework-site/commit/6d51a9dfad892120f4307c0fdf017e8a77cc375d) |
 
-Use `vision.py` for PDF/Office parsing, browser-driven web engines, or fallback
-when Node.js is unavailable:
+## 发布边界
 
-```bash
-python scripts/vision.py screenshot.png --prompt "What error is shown and how do I fix it?"
-python scripts/vision.py chart.png --prompt "Extract the key values and trends"
-python scripts/vision.py before.png after.png --prompt "Compare the differences"
-python scripts/vision.py paper.pdf                    # MinerU → Markdown
-python scripts/vision.py screenshot.png --json        # Structured result
-```
+公开源码保留应用、工具与前端实现，按各目录原有 LICENSE 和 NOTICE 分发。公开快照排除了本机数据库、共享与个人凭据、会话和工作区、录制的请求样本、内部材料及安装二进制。构建时的外部模型、OCR 或自动化后端按各自的条款安装或配置。
 
-Images default to browser-driven web engines. When no browser is available or
-the web route is unavailable, `vision.py` falls back through the configured
-vision providers and local OCR. Documents route to MinerU.
-
-```text
-web → GLM → Qwen → SiliconFlow → Gemini → MinerU → local OCR
-```
-
-Use `--engine <name>` to force an engine. Use
-`VISION_ENGINE_PRIORITY="gemini,glm,mineru,local"` to change the API fallback
-order.
-
-## Generate images locally with ComfyUI Qwen
-
-Install and enable the `comfyui-qwen-image` Agent Skill first. The bridge
-auto-discovers that plugin; set `COMFYUI_QWEN_CLI` if it lives elsewhere. This
-repository does not bundle model weights; the setup script can download them
-only after the user explicitly approves installation.
-
-![Private local ComfyUI and Qwen-Image-2.1 workstation](images/local-comfyui.png)
-
-### If ComfyUI is not installed
-
-Check the machine before asking the user to download anything:
-
-```bash
-python scripts/comfyui_setup.py check
-python scripts/comfyui_setup.py plan
-```
-
-If the runtime is incomplete, offer the choice between installing the local
-runtime and using Agnes, then show the install plan when relevant. Only after an
-explicit **yes** to local installation run:
-
-```bash
-python scripts/comfyui_setup.py install --yes
-```
-
-The installer uses `D:\ComfyUI` by default when the `D:` drive exists, otherwise
-`~/ComfyUI`. Override it with `COMFYUI_ROOT` or `--root`. It:
-
-- clones Comfy-Org/ComfyUI at the tested `v0.42.0` tag into an empty target;
-- creates an isolated `.venv`, installs PyTorch and ComfyUI requirements;
-- installs the `ComfyUI-GGUF` custom node;
-- downloads three verified Qwen-Image-2.1 files, totaling about `10.4 GiB`;
-- verifies size and SHA-256 before atomically moving each file into place.
-
-Recommended hardware is an NVIDIA GPU with at least 8 GiB VRAM, 16 GiB system
-RAM, and 25 GiB free disk space. Existing valid files are reused. A checksum
-mismatch aborts instead of overwriting; `--replace-bad-models` is required to
-replace one intentionally. Use `--skip-deps` or `--skip-models` for a staged
-install. Use `--comfyui-ref` when another ComfyUI tag is required.
-
-Qwen-Image-2.1 weights use the Qwen Research License. The downloader does not
-grant commercial rights. Full sources, safety rules, and troubleshooting are in
-[references/comfyui-install.md](references/comfyui-install.md).
-
-```bash
-# Check the local service in low-VRAM mode
-python scripts/comfyui_local.py health
-python scripts/comfyui_local.py start
-
-# Text → image, fully local
-python scripts/comfyui_local.py generate \
-  "A quiet tea house in the rain, cinematic lighting" \
-  --preset standard --width 1024 --height 1024
-
-# Image → image; pass reference images after the edit target
-python scripts/comfyui_local.py edit \
-  "Keep the face and pose unchanged; turn the background into soft watercolor" \
-  --image photo.png --preset standard
-
-python scripts/comfyui_local.py stop
-```
-
-Local defaults preserve `--lowvram`. Use `preview` for a quick check, `standard`
-for normal work, and `quality` only when extra detail is needed. Qwen-Image-2.1
-weights follow the Qwen Research License; this project does not grant commercial
-rights on the user's behalf.
-
-Configuration can live in the root `.env`:
-
-```text
-COMFYUI_QWEN_CLI=C:\path\to\comfyui_qwen.py
-COMFYUI_ROOT=D:\ComfyUI
-COMFYUI_URL=http://127.0.0.1:8188
-```
-
-See [references/comfyui-local.md](references/comfyui-local.md) for routing,
-memory-pressure, edit constraints, and output rules.
-
-## Generate or edit media with Agnes
-
-Agnes commands require `AGNES_API_KEY`.
-
-```bash
-# Text → image
-python scripts/agnes_api.py image \
-  --prompt "A quiet tea house in the rain, cinematic lighting" \
-  --size 2K --ratio 16:9 --download
-
-# Image → image
-python scripts/agnes_api.py image-edit \
-  --prompt "Transform this photo into a watercolor painting" \
-  --image photo.jpg --download
-
-# Text → video
-python scripts/agnes_api.py video \
-  --prompt "A cat walking on a beach at sunset, tracking shot" \
-  --mode text --seconds 5 --aspect-ratio 16:9 --wait --download
-
-# Image → video (use a public image URL)
-python scripts/agnes_api.py video \
-  --prompt "Animate the waves gently" \
-  --mode text --images https://example.com/photo.png --wait --download
-
-# Keyframe animation
-python scripts/agnes_api.py video \
-  --prompt "Smooth transition from day to night" \
-  --mode keyframe \
-  --first-frame https://example.com/day.png \
-  --last-frame https://example.com/night.png \
-  --wait --download
-```
-
-Query an existing video task:
-
-```bash
-python scripts/agnes_api.py video-status --video-id <video-id> --download
-```
-
-Generated files are saved to the Desktop by default. Override this with
-`AGNES_OUTPUT_DIR`.
-
-## API keys
-
-Create `.env` from `.env.example`:
-
-```text
-ZHIPUAI_API_KEY=
-DASHSCOPE_API_KEY=
-SILICONFLOW_API_KEY=
-GEMINI_API_KEY=
-MINERU_TOKEN=
-AGNES_API_KEY=
-AGNES_BASE_URL=https://apihub.agnes-ai.com/v1
-COMFYUI_QWEN_CLI=
-COMFYUI_ROOT=D:\ComfyUI
-COMFYUI_URL=http://127.0.0.1:8188
-COMFYUI_REF=v0.42.0
-COMFYUI_TORCH_INDEX_URL=https://download.pytorch.org/whl/cu128
-NEXCORE_VISION_ROOT=
-NEXCORE_VISION_API_KEY=
-NEXCORE_VISION_PYTHON=
-NEXCORE_VISION_DEVICE=cpu
-TESSERACT_LANGS=chi_sim+eng
-```
-
-At least one relevant provider key is enough for its route. Local OCR and the
-tokenless limits offered by document providers work without a key. Provider
-quotas and model availability are controlled upstream and may change.
-
-Persist a key without editing `.env`:
-
-```bash
-python scripts/set_key.py glm sk-xxxx
-python scripts/set_key.py gemini sk-xxxx
-python scripts/set_key.py mineru your-token
-python scripts/set_key.py agnes sk-xxxx
-python scripts/set_key.py --list
-```
-
-Real environment variables take precedence over `.env`, which takes precedence
-over the persisted key file at `~/.vision-reader/config.json`.
-
-## Agent integration
-
-The repository contains a standard `SKILL.md`, so it can be copied into any
-platform that supports Agent Skills. The installer also creates native config
-files for Codex, OpenCode, Cursor, Trae, WorkBuddy, and Claude Code.
-
-For an agent without a skill loader, provide these command entry points:
-
-```bash
-python <skill-dir>/scripts/nexcore_vision.py analyze <image> --deep
-python <skill-dir>/scripts/vision.py <document-or-url> --prompt "<question>"
-python <skill-dir>/scripts/comfyui_local.py generate "<prompt>" [options]
-python <skill-dir>/scripts/agnes_api.py <command> [options]
-```
-
-## Project structure
-
-```text
-NexcoreMultimodalSkill/
-├── SKILL.md                     # Agent routing and response rules
-├── scripts/
-│   ├── vision.py                # Image/document understanding
-│   ├── nexcore_vision.py        # Primary evidence-pipeline bridge
-│   ├── comfyui_local.py         # Local Qwen-Image-2.1 bridge
-│   ├── comfyui_setup.py         # Consent-gated runtime installer
-│   ├── agnes_api.py             # Image/video generation and analysis
-│   ├── set_key.py               # Persist provider keys
-│   ├── install.py               # Cross-platform installer
-│   └── engines/                 # Vision providers and local fallback
-├── references/
-│   ├── web-engines.md           # Browser-driven vision SOP
-│   ├── nexcore-vision-architecture.md # Primary evidence architecture
-│   ├── comfyui-local.md         # Local ComfyUI routing and constraints
-│   ├── comfyui-install.md       # Hardware, sources, install and verification
-│   └── agnes-api.md             # Agnes API reference
-├── docs/media/                  # Image/video demo assets
-├── integrations/nexcorevision/  # Vendored MIT evidence pipeline
-├── images/                      # README feature artwork
-└── tests/                       # Offline contract and payload tests
-```
-
-## Migration notice
-
-This repository replaces:
-
-- `yan-stone-computer/ModelVisionSkill`
-- `yan-stone-computer/text-model-multimodal-skill`
-
-The old repository URLs redirect to this project after the GitHub rename. The
-old media repository is archived as a migration pointer; existing command names
-inside `agnes_api.py` remain available for compatibility.
-
-## License
-
-[MIT](LICENSE) © NexcoreMultimodalSkill contributors
+freefall 和 Alma 的已接入能力及计划见 [应用融合进度](app/README.md#融合进度)。Android 官网上已发布的安装版本为 2.5.9。

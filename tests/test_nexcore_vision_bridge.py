@@ -33,7 +33,7 @@ class NexcoreVisionBridgeTests(unittest.TestCase):
 
     def test_skill_routes_visual_evidence_through_bundled_pipeline(self):
         skill = (ROOT / "SKILL.md").read_text("utf-8")
-        readme = (ROOT / "README.md").read_text("utf-8")
+        readme = (ROOT / "MULTIMODAL.md").read_text("utf-8")
         self.assertIn("scripts/nexcore_vision.py", skill)
         self.assertIn("NexcoreVision evidence architecture", readme)
         self.assertIn("vision.py", skill)

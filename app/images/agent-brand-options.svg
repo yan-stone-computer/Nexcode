@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="654" viewBox="0 0 960 654" role="img" aria-label="Six monochrome desktop brand concepts">
+  <defs>
+    <g id="rivet">
+      <rect width="96" height="96" rx="23" fill="#121315"/>
+      <path fill="#fff" d="M24 27h32a15 15 0 0 1 0 30H43v13H24zm19 11v8h13a4 4 0 0 0 0-8zm13 23h12l8 9H64z"/>
+    </g>
+    <g id="patch">
+      <rect width="96" height="96" rx="23" fill="#fff"/>
+      <path fill="#121315" d="M26 24h37l10 10v38H36L26 62z"/>
+      <path d="M38 30v33m10-33v33" stroke="#fff" stroke-width="5" stroke-dasharray="7 5"/>
+    </g>
+    <g id="handoff">
+      <rect width="96" height="96" rx="23" fill="#121315"/>
+      <path d="M27 34h23l13 13H41L27 34Zm42 28H46L33 49h22l14 13Z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+    </g>
+    <g id="folio">
+      <rect width="96" height="96" rx="23" fill="#fff"/>
+      <path fill="#121315" d="M24 28h10v34h30v9H28a4 4 0 0 1-4-4zm16-5h25l10 10v23H40zm9 16v6h16v-6z" fill-rule="evenodd"/>
+    </g>
+    <g id="keep">
+      <rect width="96" height="96" rx="23" fill="#121315"/>
+      <path fill="#fff" d="M25 27h18v10h10V27h18v43H25zm17 43h12V53H42z" fill-rule="evenodd"/>
+    </g>
+    <g id="show">
+      <rect width="96" height="96" rx="23" fill="#fff"/>
+      <path d="M41 27H26v42h15m14-42h15v42H55" fill="none" stroke="#121315" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="m48 37 11 11-11 11-11-11Z" fill="#121315"/>
+    </g>
+    <g id="card">
+      <rect width="288" height="246" rx="18" fill="#f5f5f3" stroke="#e5e5e2"/>
+    </g>
+  </defs>
+  <rect width="960" height="654" fill="#fff"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#121315">
+    <text x="32" y="53" font-size="30" font-weight="700">NexcoreWork</text>
+    <text x="33" y="80" font-size="15" fill="#515155">Desktop brand concepts · Large and 32 px previews</text>
+    <g transform="translate(32 108)">
+      <use href="#card"/><use href="#rivet" x="22" y="22"/><use href="#rivet" transform="translate(233 86) scale(.333333)"/>
+      <text x="22" y="162" font-size="27" font-weight="700">Riven</text>
+      <text x="22" y="195" font-size="15" fill="#515155">Tools that work together.</text>
+    </g>
+    <g transform="translate(336 108)">
+      <use href="#card"/><use href="#patch" x="22" y="22"/><use href="#patch" transform="translate(233 86) scale(.333333)"/>
+      <text x="22" y="162" font-size="27" font-weight="700">Taskstitch</text>
+      <text x="22" y="195" font-size="15" fill="#515155">Long tasks across sessions.</text>
+    </g>
+    <g transform="translate(640 108)">
+      <use href="#card"/><use href="#handoff" x="22" y="22"/><use href="#handoff" transform="translate(233 86) scale(.333333)"/>
+      <text x="22" y="162" font-size="27" font-weight="700">CarryOn</text>
+      <text x="22" y="195" font-size="15" fill="#515155">Pick up where the agent left off.</text>
+    </g>
+    <g transform="translate(32 370)">
+      <use href="#card"/><use href="#folio" x="22" y="22"/><use href="#folio" transform="translate(233 86) scale(.333333)"/>
+      <text x="22" y="162" font-size="27" font-weight="700">Filecraft</text>
+      <text x="22" y="195" font-size="15" fill="#515155">Work that ends in real files.</text>
+    </g>
+    <g transform="translate(336 370)">
+      <use href="#card"/><use href="#keep" x="22" y="22"/><use href="#keep" transform="translate(233 86) scale(.333333)"/>
+      <text x="22" y="162" font-size="27" font-weight="700">OwnDesk</text>
+      <text x="22" y="195" font-size="15" fill="#515155">An agent on your own machine.</text>
+    </g>
+    <g transform="translate(640 370)">
+      <use href="#card"/><use href="#show" x="22" y="22"/><use href="#show" transform="translate(233 86) scale(.333333)"/>
+      <text x="22" y="162" font-size="27" font-weight="700">Showwork</text>
+      <text x="22" y="195" font-size="15" fill="#515155">See the actions behind the result.</text>
+    </g>
+  </g>
+</svg>

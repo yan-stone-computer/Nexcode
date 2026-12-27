@@ -1,0 +1,41 @@
+node_modules/
+data/
+dist/
+outputs/*
+!outputs/.gitkeep
+*.log
+.env
+.env.*
+/apps/desktop/builtin-keys.json
+tests/.tmp/
+.NexcoreWork/
+tmp/
+rust/target/
+rust/**/target/
+
+# 打包产物：electron-builder 的输出，单个 100M～370M，不进版本控制。
+# 用通配而不是逐个目录名 —— 每重打一次就换一个输出目录（被锁的旧目录删不掉），
+# 逐个加名字很快就会漏。
+release*/
+dist-desktop*/
+
+# 交付用的便携版：release-build/win-unpacked 的快照，可以直接双击里面的 exe。
+# 体积和 release*/ 一个量级，同样不进版本控制。
+NexcoreWork-app/
+# 根目录的 NSIS 安装包（装完就有桌面快捷方式，比便携版更该给人用）。
+NexcoreWork Setup*.exe
+NexcoreWork-Setup*.exe
+NexcoreWork-Mobile*.apk
+
+# 根目录的便携压缩包：同样 250MB 量级，属于交付物而不是源码，不进版本控制。
+NexcoreWork 便携版*.zip
+
+# Tauri 壳要带的侧车程序：scripts/build-rust-tauri.ps1 每次重新生成（24MB 上下），不进版本控制。
+rust/tauri-shell/binaries/
+
+# Python 脚本被调用时顺带生成的字节码缓存。
+__pycache__/
+*.pyc
+
+# 智能体编码工具在本仓库里的会话与计划文件，不属于产品源码。
+.zcode/

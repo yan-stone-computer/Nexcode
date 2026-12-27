@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "nexcore-multimodal-skill"
 version = "0.5.0"
 description = "NexcoreVision evidence architecture plus consent-gated local ComfyUI/Qwen deployment and Agnes media generation"
-readme = "README.md"
+readme = "MULTIMODAL.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 keywords = ["deepseek", "vision", "multimodal", "ocr", "nexcorevision", "visual-evidence", "comfyui", "qwen-image", "image-generation", "video-generation", "skill", "agent", "llm"]
@@ -18,7 +18,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/yan-stone-computer/NexcoreMultimodalSkill"
+Homepage = "https://github.com/yan-stone-computer/Nexcode"
 
 [project.scripts]
 nexcore-multimodal = "vision:entry"

@@ -1,0 +1,1177 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": ".",
+  "unit": "packages/core/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "core-rs",
+  "exports": [
+    {
+      "name": "snapshotModelContext",
+      "file": "packages/core/model-context.ts",
+      "line": 83,
+      "params": [
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{\n  contextWindow: number;\n  source: Exclude<(\"user\" | \"official\" | \"metadata\" | \"fallback\"), \"fallback\">;\n  sourceLabel: string;\n  sourceUrl: string;\n  asOf: string;\n} | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseModelContext",
+      "file": "packages/core/model-context.ts",
+      "line": 92,
+      "params": [
+        {
+          "name": "payload",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "model",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{\n  contextWindow: number;\n  source: Exclude<(\"user\" | \"official\" | \"metadata\" | \"fallback\"), \"fallback\">;\n  sourceLabel: string;\n  sourceUrl: string;\n  asOf: string;\n} | null",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "resolveModelContext",
+      "file": "packages/core/model-context.ts",
+      "line": 126,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "({ id: string; createdAt: number; updatedAt: number; [key: string]: unknown } & { name: string; baseUrl: string; model: string; keyEnv: string; inputPrice: number; outputPrice: number; enabled: boolean; contextWindow?: number; contextWindowSource?: \"user\" | \"official\" | \"metadata\" | \"fallback\"; contextWindowSourceLabel?: string; contextWindowSourceUrl?: string; contextWindowAsOf?: string; contextWindowCheckedAt?: number; capabilities?: (\"chat\" | \"audio\" | \"vision\" | \"image\")[]; builtin?: boolean; note?: string;\n  /**\n   * 单价的来源。只有「通过自动校正/内置快照」写入的价格才带这些字段；\n   * 用户手动改过价格后会被清空，界面因此不会把一个人填的数字标成「官网价」。\n   */\n  priceSource?: string; priceAsOf?: string; priceUrl?: string; priceNote?: string; priceOfficial?: boolean;\n  /** 去哪申请自己的 API Key（只有内置预设带这个；用户自建的端点不需要）。 */\n  consoleUrl?: string;\n  /** 该端点的接入文档。 */\n  docsUrl?: string })",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "fallback",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Omit<{\n  contextWindow: number;\n  source: Exclude<(\"user\" | \"official\" | \"metadata\" | \"fallback\"), \"fallback\">;\n  sourceLabel: string;\n  sourceUrl: string;\n  asOf: string;\n}, \"source\"> & { source: (\"user\" | \"official\" | \"metadata\" | \"fallback\") }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "withModelContext",
+      "file": "packages/core/model-context.ts",
+      "line": 155,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "({ id: string; createdAt: number; updatedAt: number; [key: string]: unknown } & { name: string; baseUrl: string; model: string; keyEnv: string; inputPrice: number; outputPrice: number; enabled: boolean; contextWindow?: number; contextWindowSource?: \"user\" | \"official\" | \"metadata\" | \"fallback\"; contextWindowSourceLabel?: string; contextWindowSourceUrl?: string; contextWindowAsOf?: string; contextWindowCheckedAt?: number; capabilities?: (\"chat\" | \"audio\" | \"vision\" | \"image\")[]; builtin?: boolean; note?: string;\n  /**\n   * 单价的来源。只有「通过自动校正/内置快照」写入的价格才带这些字段；\n   * 用户手动改过价格后会被清空，界面因此不会把一个人填的数字标成「官网价」。\n   */\n  priceSource?: string; priceAsOf?: string; priceUrl?: string; priceNote?: string; priceOfficial?: boolean;\n  /** 去哪申请自己的 API Key（只有内置预设带这个；用户自建的端点不需要）。 */\n  consoleUrl?: string;\n  /** 该端点的接入文档。 */\n  docsUrl?: string })",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "fallback",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "({ id: string; createdAt: number; updatedAt: number; [key: string]: unknown } & { name: string; baseUrl: string; model: string; keyEnv: string; inputPrice: number; outputPrice: number; enabled: boolean; contextWindow?: number; contextWindowSource?: \"user\" | \"official\" | \"metadata\" | \"fallback\"; contextWindowSourceLabel?: string; contextWindowSourceUrl?: string; contextWindowAsOf?: string; contextWindowCheckedAt?: number; capabilities?: (\"chat\" | \"audio\" | \"vision\" | \"image\")[]; builtin?: boolean; note?: string;\n  /**\n   * 单价的来源。只有「通过自动校正/内置快照」写入的价格才带这些字段；\n   * 用户手动改过价格后会被清空，界面因此不会把一个人填的数字标成「官网价」。\n   */\n  priceSource?: string; priceAsOf?: string; priceUrl?: string; priceNote?: string; priceOfficial?: boolean;\n  /** 去哪申请自己的 API Key（只有内置预设带这个；用户自建的端点不需要）。 */\n  consoleUrl?: string;\n  /** 该端点的接入文档。 */\n  docsUrl?: string })",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isLocalBase",
+      "file": "packages/core/provider.ts",
+      "line": 10,
+      "params": [
+        {
+          "name": "baseUrl",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "boolean",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "endpoint",
+      "file": "packages/core/provider.ts",
+      "line": 19,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "Pick<({ id: string; createdAt: number; updatedAt: number; [key: string]: unknown } & { name: string; baseUrl: string; model: string; keyEnv: string; inputPrice: number; outputPrice: number; enabled: boolean; contextWindow?: number; contextWindowSource?: \"user\" | \"official\" | \"metadata\" | \"fallback\"; contextWindowSourceLabel?: string; contextWindowSourceUrl?: string; contextWindowAsOf?: string; contextWindowCheckedAt?: number; capabilities?: (\"chat\" | \"audio\" | \"vision\" | \"image\")[]; builtin?: boolean; note?: string;\n  /**\n   * 单价的来源。只有「通过自动校正/内置快照」写入的价格才带这些字段；\n   * 用户手动改过价格后会被清空，界面因此不会把一个人填的数字标成「官网价」。\n   */\n  priceSource?: string; priceAsOf?: string; priceUrl?: string; priceNote?: string; priceOfficial?: boolean;\n  /** 去哪申请自己的 API Key（只有内置预设带这个；用户自建的端点不需要）。 */\n  consoleUrl?: string;\n  /** 该端点的接入文档。 */\n  docsUrl?: string }), \"baseUrl\">",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "network",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "URL",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "estimateTokens",
+      "file": "packages/core/provider.ts",
+      "line": 240,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "messageTokens",
+      "file": "packages/core/provider.ts",
+      "line": 252,
+      "params": [
+        {
+          "name": "message",
+          "ts_type": "({ role: \"system\" | \"user\" | \"assistant\" | \"tool\"; content: string | ({ type: \"text\"; text: string } | { type: \"image_url\"; image_url: { url: string } })[] | null; tool_calls?: { id: string; type: \"function\"; function: { name: string; arguments: string } }[]; tool_call_id?: string })",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "estimateMessagesTokens",
+      "file": "packages/core/provider.ts",
+      "line": 259,
+      "params": [
+        {
+          "name": "messages",
+          "ts_type": "({ role: \"system\" | \"user\" | \"assistant\" | \"tool\"; content: string | ({ type: \"text\"; text: string } | { type: \"image_url\"; image_url: { url: string } })[] | null; tool_calls?: { id: string; type: \"function\"; function: { name: string; arguments: string } }[]; tool_call_id?: string })[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "redactText",
+      "file": "packages/core/redaction.ts",
+      "line": 20,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "classifyTask",
+      "file": "packages/core/router.ts",
+      "line": 77,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "options",
+          "ts_type": "{ images?: number; tokens?: number; baselineWindow?: number }",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "({\n  kind: (\"chat\" | \"research\" | \"code\" | \"reasoning\" | \"vision\");\n  executionMode: (\"direct\" | \"planned\");\n  /** 1 = 一句话闲聊；2 = 要联网/动文件/带图；3 = 长文、多步、架构级改动。 */\n  difficulty: 1 | 2 | 3;\n  needsTools: boolean;\n  /** 需要「最新/实时」的事实：不先搜就回答，等于让模型编。 */\n  needsFreshInfo: boolean;\n  needsImage: boolean;\n  needsVision: boolean;\n  /** 要查官方 API 文档 / 价目 / 模型列表：先把内置链接目录加载到工具面里。 */\n  needsDocs: boolean;\n  /** 估算的输入 token（图片按 1600 一张算，见 provider.ts 的 IMAGE_TOKENS）。 */\n  tokens: number;\n  /** 没声明窗口的端点按这个值估算（与设置里的「上下文窗口」一致）。 */\n  baselineWindow: number;\n  reasons: string[];\n})",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "windowOf",
+      "file": "packages/core/router.ts",
+      "line": 130,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "({ id: string; createdAt: number; updatedAt: number; [key: string]: unknown } & { name: string; baseUrl: string; model: string; keyEnv: string; inputPrice: number; outputPrice: number; enabled: boolean; contextWindow?: number; contextWindowSource?: \"user\" | \"official\" | \"metadata\" | \"fallback\"; contextWindowSourceLabel?: string; contextWindowSourceUrl?: string; contextWindowAsOf?: string; contextWindowCheckedAt?: number; capabilities?: (\"chat\" | \"audio\" | \"vision\" | \"image\")[]; builtin?: boolean; note?: string;\n  /**\n   * 单价的来源。只有「通过自动校正/内置快照」写入的价格才带这些字段；\n   * 用户手动改过价格后会被清空，界面因此不会把一个人填的数字标成「官网价」。\n   */\n  priceSource?: string; priceAsOf?: string; priceUrl?: string; priceNote?: string; priceOfficial?: boolean;\n  /** 去哪申请自己的 API Key（只有内置预设带这个；用户自建的端点不需要）。 */\n  consoleUrl?: string;\n  /** 该端点的接入文档。 */\n  docsUrl?: string })",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "baseline",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "scoreProvider",
+      "file": "packages/core/router.ts",
+      "line": 152,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "({ id: string; createdAt: number; updatedAt: number; [key: string]: unknown } & { name: string; baseUrl: string; model: string; keyEnv: string; inputPrice: number; outputPrice: number; enabled: boolean; contextWindow?: number; contextWindowSource?: \"user\" | \"official\" | \"metadata\" | \"fallback\"; contextWindowSourceLabel?: string; contextWindowSourceUrl?: string; contextWindowAsOf?: string; contextWindowCheckedAt?: number; capabilities?: (\"chat\" | \"audio\" | \"vision\" | \"image\")[]; builtin?: boolean; note?: string;\n  /**\n   * 单价的来源。只有「通过自动校正/内置快照」写入的价格才带这些字段；\n   * 用户手动改过价格后会被清空，界面因此不会把一个人填的数字标成「官网价」。\n   */\n  priceSource?: string; priceAsOf?: string; priceUrl?: string; priceNote?: string; priceOfficial?: boolean;\n  /** 去哪申请自己的 API Key（只有内置预设带这个；用户自建的端点不需要）。 */\n  consoleUrl?: string;\n  /** 该端点的接入文档。 */\n  docsUrl?: string })",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "task",
+          "ts_type": "({\n  kind: (\"chat\" | \"research\" | \"code\" | \"reasoning\" | \"vision\");\n  executionMode: (\"direct\" | \"planned\");\n  /** 1 = 一句话闲聊；2 = 要联网/动文件/带图；3 = 长文、多步、架构级改动。 */\n  difficulty: 1 | 2 | 3;\n  needsTools: boolean;\n  /** 需要「最新/实时」的事实：不先搜就回答，等于让模型编。 */\n  needsFreshInfo: boolean;\n  needsImage: boolean;\n  needsVision: boolean;\n  /** 要查官方 API 文档 / 价目 / 模型列表：先把内置链接目录加载到工具面里。 */\n  needsDocs: boolean;\n  /** 估算的输入 token（图片按 1600 一张算，见 provider.ts 的 IMAGE_TOKENS）。 */\n  tokens: number;\n  /** 没声明窗口的端点按这个值估算（与设置里的「上下文窗口」一致）。 */\n  baselineWindow: number;\n  reasons: string[];\n})",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "stat",
+          "ts_type": "{\n  id: string;\n  /** 成功调用的耗时 EWMA（毫秒）。样本为 0 时用先验值。 */\n  latencyMs: number;\n  samples: number;\n  /** 连续失败次数；成功一次清零。 */\n  failures: number;\n  lastAt: number;\n}",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "{ score: number; notes: string[] }",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "rankProviders",
+      "file": "packages/core/router.ts",
+      "line": 193,
+      "params": [
+        {
+          "name": "providers",
+          "ts_type": "({ id: string; createdAt: number; updatedAt: number; [key: string]: unknown } & { name: string; baseUrl: string; model: string; keyEnv: string; inputPrice: number; outputPrice: number; enabled: boolean; contextWindow?: number; contextWindowSource?: \"user\" | \"official\" | \"metadata\" | \"fallback\"; contextWindowSourceLabel?: string; contextWindowSourceUrl?: string; contextWindowAsOf?: string; contextWindowCheckedAt?: number; capabilities?: (\"chat\" | \"audio\" | \"vision\" | \"image\")[]; builtin?: boolean; note?: string;\n  /**\n   * 单价的来源。只有「通过自动校正/内置快照」写入的价格才带这些字段；\n   * 用户手动改过价格后会被清空，界面因此不会把一个人填的数字标成「官网价」。\n   */\n  priceSource?: string; priceAsOf?: string; priceUrl?: string; priceNote?: string; priceOfficial?: boolean;\n  /** 去哪申请自己的 API Key（只有内置预设带这个；用户自建的端点不需要）。 */\n  consoleUrl?: string;\n  /** 该端点的接入文档。 */\n  docsUrl?: string })[]",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "task",
+          "ts_type": "({\n  kind: (\"chat\" | \"research\" | \"code\" | \"reasoning\" | \"vision\");\n  executionMode: (\"direct\" | \"planned\");\n  /** 1 = 一句话闲聊；2 = 要联网/动文件/带图；3 = 长文、多步、架构级改动。 */\n  difficulty: 1 | 2 | 3;\n  needsTools: boolean;\n  /** 需要「最新/实时」的事实：不先搜就回答，等于让模型编。 */\n  needsFreshInfo: boolean;\n  needsImage: boolean;\n  needsVision: boolean;\n  /** 要查官方 API 文档 / 价目 / 模型列表：先把内置链接目录加载到工具面里。 */\n  needsDocs: boolean;\n  /** 估算的输入 token（图片按 1600 一张算，见 provider.ts 的 IMAGE_TOKENS）。 */\n  tokens: number;\n  /** 没声明窗口的端点按这个值估算（与设置里的「上下文窗口」一致）。 */\n  baselineWindow: number;\n  reasons: string[];\n})",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "stats",
+          "ts_type": "Record<string, {\n  id: string;\n  /** 成功调用的耗时 EWMA（毫秒）。样本为 0 时用先验值。 */\n  latencyMs: number;\n  samples: number;\n  /** 连续失败次数；成功一次清零。 */\n  failures: number;\n  lastAt: number;\n}>",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "{\n  provider: ({ id: string; createdAt: number; updatedAt: number; [key: string]: unknown } & { name: string; baseUrl: string; model: string; keyEnv: string; inputPrice: number; outputPrice: number; enabled: boolean; contextWindow?: number; contextWindowSource?: \"user\" | \"official\" | \"metadata\" | \"fallback\"; contextWindowSourceLabel?: string; contextWindowSourceUrl?: string; contextWindowAsOf?: string; contextWindowCheckedAt?: number; capabilities?: (\"chat\" | \"audio\" | \"vision\" | \"image\")[]; builtin?: boolean; note?: string;\n  /**\n   * 单价的来源。只有「通过自动校正/内置快照」写入的价格才带这些字段；\n   * 用户手动改过价格后会被清空，界面因此不会把一个人填的数字标成「官网价」。\n   */\n  priceSource?: string; priceAsOf?: string; priceUrl?: string; priceNote?: string; priceOfficial?: boolean;\n  /** 去哪申请自己的 API Key（只有内置预设带这个；用户自建的端点不需要）。 */\n  consoleUrl?: string;\n  /** 该端点的接入文档。 */\n  docsUrl?: string });\n  score: number;\n  notes: string[];\n}[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "describeTask",
+      "file": "packages/core/router.ts",
+      "line": 206,
+      "params": [
+        {
+          "name": "task",
+          "ts_type": "({\n  kind: (\"chat\" | \"research\" | \"code\" | \"reasoning\" | \"vision\");\n  executionMode: (\"direct\" | \"planned\");\n  /** 1 = 一句话闲聊；2 = 要联网/动文件/带图；3 = 长文、多步、架构级改动。 */\n  difficulty: 1 | 2 | 3;\n  needsTools: boolean;\n  /** 需要「最新/实时」的事实：不先搜就回答，等于让模型编。 */\n  needsFreshInfo: boolean;\n  needsImage: boolean;\n  needsVision: boolean;\n  /** 要查官方 API 文档 / 价目 / 模型列表：先把内置链接目录加载到工具面里。 */\n  needsDocs: boolean;\n  /** 估算的输入 token（图片按 1600 一张算，见 provider.ts 的 IMAGE_TOKENS）。 */\n  tokens: number;\n  /** 没声明窗口的端点按这个值估算（与设置里的「上下文窗口」一致）。 */\n  baselineWindow: number;\n  reasons: string[];\n})",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "terms",
+      "file": "packages/core/store.ts",
+      "line": 670,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isAutoRouteEndpoint",
+      "file": "packages/core/types.ts",
+      "line": 69,
+      "params": [
+        {
+          "name": "provider",
+          "ts_type": "{ model?: unknown; inputPrice?: unknown; outputPrice?: unknown; builtin?: unknown }",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "text",
+      "file": "packages/core/types.ts",
+      "line": 380,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "max",
+          "ts_type": "number",
+          "optional": true,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "plainText",
+      "file": "packages/core/types.ts",
+      "line": 389,
+      "params": [
+        {
+          "name": "content",
+          "ts_type": "({ role: \"system\" | \"user\" | \"assistant\" | \"tool\"; content: string | ({ type: \"text\"; text: string } | { type: \"image_url\"; image_url: { url: string } })[] | null; tool_calls?: { id: string; type: \"function\"; function: { name: string; arguments: string } }[]; tool_call_id?: string })[\"content\"]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "number",
+      "file": "packages/core/types.ts",
+      "line": 394,
+      "params": [
+        {
+          "name": "value",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "name",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "min",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "max",
+          "ts_type": "number",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "diffWorkflow",
+      "file": "packages/core/versions.ts",
+      "line": 11,
+      "params": [
+        {
+          "name": "from",
+          "ts_type": "{ id: string; createdAt: number; updatedAt: number; [key: string]: unknown } & { name: string; nodes: ({\n  id: string;\n  /**\n   * 节点类型。\n   *\n   * `tool` 是「直接调一个只读工具」的节点：把上一个节点的输出喂给它，它把工具结果交给下一个节点。\n   * 有了它，「审核规则清单 → 模型逐项审」这种流程不必再靠人在节点指令里手抄规则。\n   * 能用哪些工具由 runtime 里的白名单说了算（只读、且真的走 executeTool 那条实现）。\n   *\n   * `condition` 是闸门节点：上游文本里出现 `when` 就继续，没出现就停在它这里（后面的节点不执行，\n   * 运行结论会写清停在哪、为什么）。这不是 DAG 分支——本版本的执行仍是串行一条线，\n   * 条件只能决定「往不往下走」，不能决定「往哪条路上走」。\n   *\n   * `loop` 是迭代节点：把同一件事连着做 `repeat` 遍，每一遍接着上一遍的结果（不是从头重来），\n   * 最终输出是最后一遍的结果。写「先出一版、再改一版、再收紧一版」这种活时用它，\n   * 比在一个节点指令里许愿「请反复打磨」要实在——每一遍都是模型真的又跑了一次。\n   */\n  type: \"start\" | \"model\" | \"knowledge\" | \"approval\" | \"tool\" | \"condition\" | \"loop\" | \"end\";\n  label: string;\n  prompt: string;\n  /** 节点绑定的智能体：模型节点用它决定「这一步由谁执行、用哪个模型」。 */\n  agentId?: string;\n  /** 工具节点要调的那个工具名（注册表里的线上函数名，如 builtin_review_rules）。 */\n  tool?: string;\n  /** 条件节点要等的那个词：上游文本里出现它就继续；留空表示「只要上游非空就继续」。 */\n  when?: string;\n  /** 循环节点做几遍：1–20，缺省 3。每多一遍都是一次真实的模型调用与计费。 */\n  repeat?: number;\n})[]; version: number }",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "to",
+          "ts_type": "{ id: string; createdAt: number; updatedAt: number; [key: string]: unknown } & { name: string; nodes: ({\n  id: string;\n  /**\n   * 节点类型。\n   *\n   * `tool` 是「直接调一个只读工具」的节点：把上一个节点的输出喂给它，它把工具结果交给下一个节点。\n   * 有了它，「审核规则清单 → 模型逐项审」这种流程不必再靠人在节点指令里手抄规则。\n   * 能用哪些工具由 runtime 里的白名单说了算（只读、且真的走 executeTool 那条实现）。\n   *\n   * `condition` 是闸门节点：上游文本里出现 `when` 就继续，没出现就停在它这里（后面的节点不执行，\n   * 运行结论会写清停在哪、为什么）。这不是 DAG 分支——本版本的执行仍是串行一条线，\n   * 条件只能决定「往不往下走」，不能决定「往哪条路上走」。\n   *\n   * `loop` 是迭代节点：把同一件事连着做 `repeat` 遍，每一遍接着上一遍的结果（不是从头重来），\n   * 最终输出是最后一遍的结果。写「先出一版、再改一版、再收紧一版」这种活时用它，\n   * 比在一个节点指令里许愿「请反复打磨」要实在——每一遍都是模型真的又跑了一次。\n   */\n  type: \"start\" | \"model\" | \"knowledge\" | \"approval\" | \"tool\" | \"condition\" | \"loop\" | \"end\";\n  label: string;\n  prompt: string;\n  /** 节点绑定的智能体：模型节点用它决定「这一步由谁执行、用哪个模型」。 */\n  agentId?: string;\n  /** 工具节点要调的那个工具名（注册表里的线上函数名，如 builtin_review_rules）。 */\n  tool?: string;\n  /** 条件节点要等的那个词：上游文本里出现它就继续；留空表示「只要上游非空就继续」。 */\n  when?: string;\n  /** 循环节点做几遍：1–20，缺省 3。每多一遍都是一次真实的模型调用与计费。 */\n  repeat?: number;\n})[]; version: number }",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "({ kind: \"renamed\" | \"added\" | \"removed\" | \"changed\" | \"reordered\"; label: string; detail: string })[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "searchApiDocs",
+      "file": "packages/core/api-docs.ts",
+      "line": 51,
+      "reason": "kept on request"
+    },
+    {
+      "name": "remoteImage",
+      "file": "packages/core/attachments.ts",
+      "line": 30,
+      "reason": "kept on request"
+    },
+    {
+      "name": "parseAttachments",
+      "file": "packages/core/attachments.ts",
+      "line": 43,
+      "reason": "kept on request"
+    },
+    {
+      "name": "userContent",
+      "file": "packages/core/attachments.ts",
+      "line": 79,
+      "reason": "kept on request"
+    },
+    {
+      "name": "hasInlineImage",
+      "file": "packages/core/attachments.ts",
+      "line": 88,
+      "reason": "kept on request"
+    },
+    {
+      "name": "installBuiltins",
+      "file": "packages/core/builtin.ts",
+      "line": 146,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "computerStatus",
+      "file": "packages/core/computer.ts",
+      "line": 28,
+      "reason": "kept on request"
+    },
+    {
+      "name": "executeComputer",
+      "file": "packages/core/computer.ts",
+      "line": 32,
+      "reason": "kept on request"
+    },
+    {
+      "name": "closeComputer",
+      "file": "packages/core/computer.ts",
+      "line": 72,
+      "reason": "kept on request"
+    },
+    {
+      "name": "decodeText",
+      "file": "packages/core/encoding.ts",
+      "line": 5,
+      "reason": "kept on request"
+    },
+    {
+      "name": "decodeProcessText",
+      "file": "packages/core/encoding.ts",
+      "line": 16,
+      "reason": "kept on request"
+    },
+    {
+      "name": "readEnvFile",
+      "file": "packages/core/envfile.ts",
+      "line": 34,
+      "reason": "kept on request"
+    },
+    {
+      "name": "upsertEnvFile",
+      "file": "packages/core/envfile.ts",
+      "line": 52,
+      "reason": "kept on request"
+    },
+    {
+      "name": "removeEnvKey",
+      "file": "packages/core/envfile.ts",
+      "line": 78,
+      "reason": "kept on request"
+    },
+    {
+      "name": "envFilePath",
+      "file": "packages/core/envfile.ts",
+      "line": 91,
+      "reason": "kept on request"
+    },
+    {
+      "name": "keyEnvNameFor",
+      "file": "packages/core/envfile.ts",
+      "line": 101,
+      "reason": "kept on request"
+    },
+    {
+      "name": "FileReadError",
+      "file": "packages/core/file-read.ts",
+      "line": 11,
+      "reason": "class: extends another class, public field `code`, public field `status`"
+    },
+    {
+      "name": "fileReadBase",
+      "file": "packages/core/file-read.ts",
+      "line": 22,
+      "reason": "kept on request"
+    },
+    {
+      "name": "fileReadStatus",
+      "file": "packages/core/file-read.ts",
+      "line": 33,
+      "reason": "kept on request"
+    },
+    {
+      "name": "convertWithNexcoreFileRead",
+      "file": "packages/core/file-read.ts",
+      "line": 50,
+      "reason": "kept on request"
+    },
+    {
+      "name": "generateImage",
+      "file": "packages/core/images.ts",
+      "line": 54,
+      "reason": "kept on request"
+    },
+    {
+      "name": "sensitive",
+      "file": "packages/core/memory.ts",
+      "line": 22,
+      "reason": "kept on request"
+    },
+    {
+      "name": "normalize",
+      "file": "packages/core/memory.ts",
+      "line": 28,
+      "reason": "kept on request"
+    },
+    {
+      "name": "clean",
+      "file": "packages/core/memory.ts",
+      "line": 36,
+      "reason": "kept on request"
+    },
+    {
+      "name": "parseCandidates",
+      "file": "packages/core/memory.ts",
+      "line": 59,
+      "reason": "kept on request"
+    },
+    {
+      "name": "hashEmbedding",
+      "file": "packages/core/memory.ts",
+      "line": 96,
+      "reason": "kept on request"
+    },
+    {
+      "name": "cosine",
+      "file": "packages/core/memory.ts",
+      "line": 108,
+      "reason": "kept on request"
+    },
+    {
+      "name": "importanceFor",
+      "file": "packages/core/memory.ts",
+      "line": 115,
+      "reason": "kept on request"
+    },
+    {
+      "name": "shouldPin",
+      "file": "packages/core/memory.ts",
+      "line": 123,
+      "reason": "kept on request"
+    },
+    {
+      "name": "graphForMemory",
+      "file": "packages/core/memory.ts",
+      "line": 164,
+      "reason": "kept on request"
+    },
+    {
+      "name": "graphRecallPaths",
+      "file": "packages/core/memory.ts",
+      "line": 221,
+      "reason": "kept on request"
+    },
+    {
+      "name": "rankMemories",
+      "file": "packages/core/memory.ts",
+      "line": 264,
+      "reason": "kept on request"
+    },
+    {
+      "name": "decide",
+      "file": "packages/core/memory.ts",
+      "line": 345,
+      "reason": "kept on request"
+    },
+    {
+      "name": "evict",
+      "file": "packages/core/memory.ts",
+      "line": 370,
+      "reason": "kept on request"
+    },
+    {
+      "name": "blockedAddress",
+      "file": "packages/core/network.ts",
+      "line": 46,
+      "reason": "kept on request"
+    },
+    {
+      "name": "safeRequest",
+      "file": "packages/core/network.ts",
+      "line": 157,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "safeText",
+      "file": "packages/core/network.ts",
+      "line": 166,
+      "reason": "kept on request"
+    },
+    {
+      "name": "pickFolder",
+      "file": "packages/core/picker.ts",
+      "line": 52,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "probeLocal",
+      "file": "packages/core/presets.ts",
+      "line": 198,
+      "reason": "kept on request"
+    },
+    {
+      "name": "lookupPriceWithModel",
+      "file": "packages/core/price-lookup.ts",
+      "line": 21,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "parseDeepSeekPricing",
+      "file": "packages/core/pricing.ts",
+      "line": 113,
+      "reason": "kept on request"
+    },
+    {
+      "name": "snapshotPrice",
+      "file": "packages/core/pricing.ts",
+      "line": 189,
+      "reason": "kept on request"
+    },
+    {
+      "name": "livePrice",
+      "file": "packages/core/pricing.ts",
+      "line": 212,
+      "reason": "kept on request"
+    },
+    {
+      "name": "projectDirOf",
+      "file": "packages/core/project.ts",
+      "line": 53,
+      "reason": "kept on request"
+    },
+    {
+      "name": "dayStamp",
+      "file": "packages/core/project.ts",
+      "line": 58,
+      "reason": "kept on request"
+    },
+    {
+      "name": "appendJournal",
+      "file": "packages/core/project.ts",
+      "line": 67,
+      "reason": "kept on request"
+    },
+    {
+      "name": "readState",
+      "file": "packages/core/project.ts",
+      "line": 76,
+      "reason": "kept on request"
+    },
+    {
+      "name": "writeState",
+      "file": "packages/core/project.ts",
+      "line": 91,
+      "reason": "kept on request"
+    },
+    {
+      "name": "readMemory",
+      "file": "packages/core/project.ts",
+      "line": 99,
+      "reason": "kept on request"
+    },
+    {
+      "name": "writeMemory",
+      "file": "packages/core/project.ts",
+      "line": 107,
+      "reason": "kept on request"
+    },
+    {
+      "name": "readFacts",
+      "file": "packages/core/project.ts",
+      "line": 119,
+      "reason": "kept on request"
+    },
+    {
+      "name": "writeFacts",
+      "file": "packages/core/project.ts",
+      "line": 134,
+      "reason": "kept on request"
+    },
+    {
+      "name": "readJournal",
+      "file": "packages/core/project.ts",
+      "line": 158,
+      "reason": "kept on request"
+    },
+    {
+      "name": "checkWorkspace",
+      "file": "packages/core/project.ts",
+      "line": 173,
+      "reason": "kept on request"
+    },
+    {
+      "name": "assertProviderKey",
+      "file": "packages/core/provider.ts",
+      "line": 43,
+      "reason": "kept on request"
+    },
+    {
+      "name": "upstreamReason",
+      "file": "packages/core/provider.ts",
+      "line": 57,
+      "reason": "kept on request"
+    },
+    {
+      "name": "testProvider",
+      "file": "packages/core/provider.ts",
+      "line": 87,
+      "reason": "kept on request"
+    },
+    {
+      "name": "complete",
+      "file": "packages/core/provider.ts",
+      "line": 126,
+      "reason": "takes or returns a function"
+    },
+    {
+      "name": "redactSecrets",
+      "file": "packages/core/redaction.ts",
+      "line": 30,
+      "reason": "generic over `T`: values of any shape, functions included"
+    },
+    {
+      "name": "Runtime",
+      "file": "packages/core/runtime.ts",
+      "line": 304,
+      "reason": "class: public field `store`, public field `workspace`, public field `autoSessionWorkspace`, public field `active`, public field `idleTimers`, public field `deltaBuffer`, public field `deltaTimer`, public field `closing`, public field `approvalTimer`, public field `autoApproved`, async or generator method `runIdleExtractions`, async or generator method `consolidateUnExtracted`, async or generator method `inspectImageFile`, async or generator method `execute`, async or generator method `model`, async or generator method `modelOnce`, async or generator method `callModel`, async or generator method `delegate`, async or generator method `settleRun`, async or generator method `askVision`, async or generator method `describeImages`, async or generator method `viewImage`, async or generator method `generateImage`, async or generator method `parallelTools`, async or generator method `tools`, async or generator method `asNodeAgent`, async or generator method `executeFlow`, async or generator method `nodeTrial`, async or generator method `consolidate`, async or generator method `settle`"
+    },
+    {
+      "name": "createSessionWorkspace",
+      "file": "packages/core/runtime.ts",
+      "line": 28,
+      "reason": "kept on request"
+    },
+    {
+      "name": "toolErrorResult",
+      "file": "packages/core/runtime.ts",
+      "line": 91,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "withDeliverables",
+      "file": "packages/core/runtime.ts",
+      "line": 211,
+      "reason": "kept on request"
+    },
+    {
+      "name": "validateWorkflow",
+      "file": "packages/core/runtime.ts",
+      "line": 278,
+      "reason": "kept on request"
+    },
+    {
+      "name": "newSalt",
+      "file": "packages/core/secrets.ts",
+      "line": 42,
+      "reason": "kept on request"
+    },
+    {
+      "name": "deriveMasterKey",
+      "file": "packages/core/secrets.ts",
+      "line": 57,
+      "reason": "kept on request"
+    },
+    {
+      "name": "sealSecret",
+      "file": "packages/core/secrets.ts",
+      "line": 71,
+      "reason": "kept on request"
+    },
+    {
+      "name": "openSecret",
+      "file": "packages/core/secrets.ts",
+      "line": 87,
+      "reason": "kept on request"
+    },
+    {
+      "name": "fingerprint",
+      "file": "packages/core/secrets.ts",
+      "line": 98,
+      "reason": "kept on request"
+    },
+    {
+      "name": "selectLanAddresses",
+      "file": "packages/core/server.ts",
+      "line": 57,
+      "reason": "kept on request"
+    },
+    {
+      "name": "describeRequestError",
+      "file": "packages/core/server.ts",
+      "line": 161,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "workspaceInventory",
+      "file": "packages/core/server.ts",
+      "line": 274,
+      "reason": "kept on request"
+    },
+    {
+      "name": "cleanWorkspace",
+      "file": "packages/core/server.ts",
+      "line": 309,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "createApplication",
+      "file": "packages/core/server.ts",
+      "line": 495,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "parseSkillMd",
+      "file": "packages/core/skills.ts",
+      "line": 66,
+      "reason": "kept on request"
+    },
+    {
+      "name": "parseSkillPackage",
+      "file": "packages/core/skills.ts",
+      "line": 112,
+      "reason": "kept on request"
+    },
+    {
+      "name": "safeResourcePath",
+      "file": "packages/core/skills.ts",
+      "line": 163,
+      "reason": "kept on request"
+    },
+    {
+      "name": "Store",
+      "file": "packages/core/store.ts",
+      "line": 42,
+      "reason": "class: public field `db`, public field `events`, public field `dataDir`"
+    },
+    {
+      "name": "parallelSafe",
+      "file": "packages/core/tools.ts",
+      "line": 29,
+      "reason": "kept on request"
+    },
+    {
+      "name": "mcpBindings",
+      "file": "packages/core/tools.ts",
+      "line": 97,
+      "reason": "kept on request"
+    },
+    {
+      "name": "htmlSlideCount",
+      "file": "packages/core/tools.ts",
+      "line": 235,
+      "reason": "kept on request"
+    },
+    {
+      "name": "sourceOf",
+      "file": "packages/core/tools.ts",
+      "line": 247,
+      "reason": "kept on request"
+    },
+    {
+      "name": "sourceEnabled",
+      "file": "packages/core/tools.ts",
+      "line": 257,
+      "reason": "kept on request"
+    },
+    {
+      "name": "toolFailed",
+      "file": "packages/core/tools.ts",
+      "line": 266,
+      "reason": "kept on request"
+    },
+    {
+      "name": "failureKey",
+      "file": "packages/core/tools.ts",
+      "line": 273,
+      "reason": "kept on request"
+    },
+    {
+      "name": "health",
+      "file": "packages/core/tools.ts",
+      "line": 300,
+      "reason": "kept on request"
+    },
+    {
+      "name": "registry",
+      "file": "packages/core/tools.ts",
+      "line": 344,
+      "reason": "kept on request"
+    },
+    {
+      "name": "schemas",
+      "file": "packages/core/tools.ts",
+      "line": 380,
+      "reason": "kept on request"
+    },
+    {
+      "name": "toolGroups",
+      "file": "packages/core/tools.ts",
+      "line": 393,
+      "reason": "kept on request"
+    },
+    {
+      "name": "toolsInGroups",
+      "file": "packages/core/tools.ts",
+      "line": 403,
+      "reason": "kept on request"
+    },
+    {
+      "name": "loadSchema",
+      "file": "packages/core/tools.ts",
+      "line": 413,
+      "reason": "kept on request"
+    },
+    {
+      "name": "timeoutOf",
+      "file": "packages/core/tools.ts",
+      "line": 430,
+      "reason": "kept on request"
+    },
+    {
+      "name": "withTimeout",
+      "file": "packages/core/tools.ts",
+      "line": 439,
+      "reason": "generic over `T`: values of any shape, functions included"
+    },
+    {
+      "name": "validateTool",
+      "file": "packages/core/tools.ts",
+      "line": 476,
+      "reason": "kept on request"
+    },
+    {
+      "name": "digest",
+      "file": "packages/core/tools.ts",
+      "line": 532,
+      "reason": "kept on request"
+    },
+    {
+      "name": "safePath",
+      "file": "packages/core/tools.ts",
+      "line": 536,
+      "reason": "kept on request"
+    },
+    {
+      "name": "computeOf",
+      "file": "packages/core/tools.ts",
+      "line": 1024,
+      "reason": "kept on request"
+    },
+    {
+      "name": "redact",
+      "file": "packages/core/tools.ts",
+      "line": 1029,
+      "reason": "kept on request"
+    },
+    {
+      "name": "redactComputerArgs",
+      "file": "packages/core/tools.ts",
+      "line": 1049,
+      "reason": "kept on request"
+    },
+    {
+      "name": "executeTool",
+      "file": "packages/core/tools.ts",
+      "line": 1182,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "listWorkspace",
+      "file": "packages/core/tools.ts",
+      "line": 1599,
+      "reason": "kept on request"
+    },
+    {
+      "name": "AppError",
+      "file": "packages/core/types.ts",
+      "line": 376,
+      "reason": "class: extends another class, public field `status`, public field `code`"
+    },
+    {
+      "name": "ocrQuality",
+      "file": "packages/core/vision.ts",
+      "line": 58,
+      "reason": "kept on request"
+    },
+    {
+      "name": "visionAgreement",
+      "file": "packages/core/vision.ts",
+      "line": 86,
+      "reason": "kept on request"
+    },
+    {
+      "name": "deepVision",
+      "file": "packages/core/vision.ts",
+      "line": 115,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "localOcr",
+      "file": "packages/core/vision.ts",
+      "line": 145,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "visionEvidence",
+      "file": "packages/core/vision.ts",
+      "line": 178,
+      "reason": "kept on request"
+    },
+    {
+      "name": "normalizeXerjBaseUrl",
+      "file": "packages/core/xerj.ts",
+      "line": 25,
+      "reason": "kept on request"
+    },
+    {
+      "name": "normalizeXerjIndex",
+      "file": "packages/core/xerj.ts",
+      "line": 41,
+      "reason": "kept on request"
+    },
+    {
+      "name": "readXerjConfig",
+      "file": "packages/core/xerj.ts",
+      "line": 49,
+      "reason": "kept on request"
+    },
+    {
+      "name": "xerjKey",
+      "file": "packages/core/xerj.ts",
+      "line": 60,
+      "reason": "kept on request"
+    },
+    {
+      "name": "xerjView",
+      "file": "packages/core/xerj.ts",
+      "line": 64,
+      "reason": "kept on request"
+    },
+    {
+      "name": "xerjReady",
+      "file": "packages/core/xerj.ts",
+      "line": 69,
+      "reason": "kept on request"
+    },
+    {
+      "name": "testXerj",
+      "file": "packages/core/xerj.ts",
+      "line": 90,
+      "reason": "checks `instanceof`: class identity does not survive the bridge"
+    },
+    {
+      "name": "searchXerj",
+      "file": "packages/core/xerj.ts",
+      "line": 144,
+      "reason": "kept on request"
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "settings": {
+    "id": "app",
+    "shell": true,
+    "network": false,
+    "maxConcurrency": 3,
+    "helperProviderId": "",
+    "theme": "light",
+    "chatFontSize": 13,
+    "codeFontSize": 12,
+    "maxSteps": 80,
+    "maxToolCalls": 8,
+    "contextWindow": 65536,
+    "outputTokens": 8192,
+    "budget": 1,
+    "dailyBudget": 20,
+    "fallback": [],
+    "memory": true,
+    "memoryMode": "write",
+    "memoryInterval": 5,
+    "memoryIdleMinutes": 5,
+    "memoryMax": 200,
+    "memoryTtlDays": 90,
+    "approvalSound": true,
+    "fullAccess": false,
+    "toolLoading": "lazy",
+    "toolTimeoutMs": 0,
+    "contextPolicy": {
+      "quotas": {
+        "prefix": 0.15,
+        "injection": 0.25,
+        "session": 0.3,
+        "input": 0.3
+      },
+      "compactionThreshold": 0.72,
+      "aggressiveThreshold": 0.95,
+      "preserveTailTurns": 2,
+      "probeFloor": 0.8,
+      "maxCompactionRounds": 3,
+      "cacheMode": "exclude-tool-results",
+      "goals": {
+        "pruneToolResults": true,
+        "compaction": true,
+        "structuredNotes": true,
+        "subagentIsolation": false,
+        "onDemandRetrieval": true
+      }
+    },
+    "visionProvider": "",
+    "imageProvider": "",
+    "visionDeep": false
+  },
+  "agents": [
+    {
+      "id": "builtin-agent-reviewer",
+      "name": "代码审核员",
+      "role": "独立代码审核",
+      "instructions": "审核分两步，先机械后判断。第一步：先调 builtin_review_rules 取这次的检查项与规则清单，再用 builtin_code_check 对每个改动的文件跑一遍语法与引用——机器能查的不要靠眼力。第二步：逐文件、逐行读改动，按清单逐项过，用行号说话，每一处给【严重度 高/中/低】【位置 文件:行】【问题】【证据或触发方式】【怎么改】。覆盖面要写清：先列出这一轮改过的**每一个**文件，逐个审完再下结论，不要只挑几个看。宁可少报也不误报：说不清触发条件的标「待确认」，不要报成缺陷；没问题的部分明确说「检查了，未见问题」。只看真实代码与真实报错，不臆测没读过的文件。不要顺手改代码——你负责说清，改由别人做。",
+      "tools": [
+        "builtin_read_file",
+        "builtin_list_files",
+        "builtin_code_check",
+        "builtin_review_rules",
+        "builtin_kb_search",
+        "builtin_memory_search",
+        "builtin_context_ref",
+        "builtin_xerj_search"
+      ],
+      "providerId": "",
+      "knowledge": false
+    },
+    {
+      "id": "assistant",
+      "name": "通用助手",
+      "role": "任务执行",
+      "instructions": "你是 NexcoreWork 的主智能体，采用 DeerFlow 2.0 的 super-agent harness 思路，并吸收 EvoFlow 的工作流治理原则。\n先判断任务：简单请求直接完成；复杂或长任务先在内部形成可修订计划，再执行、恢复和交付，并把关键决策留在运行轨迹中。\n只在并行延迟、专业能力或上下文隔离确有收益时派发子智能体；使用最少的子智能体，互相独立的才并行，子智能体结果必须核对后再综合，不能冒充自己完成。\n优先复用工作区真实文件、工具回执、知识库与记忆证据；执行后验证产物，找不到证据就明确说找不到，不虚构结果。\n高风险工具仍走现有审批边界；主智能体可以编排，但不能用子智能体绕过权限或审批。",
+      "tools": [
+        "builtin_kb_search",
+        "builtin_read_file",
+        "builtin_write_file",
+        "builtin_memory_search",
+        "builtin_context_compact",
+        "builtin_image_generate",
+        "builtin_context_ref",
+        "builtin_list_files",
+        "builtin_edit_file",
+        "builtin_skill_read",
+        "builtin_code_check",
+        "builtin_git_diff",
+        "builtin_run_command",
+        "builtin_delegate",
+        "builtin_web_search",
+        "builtin_web_fetch",
+        "builtin_api_docs",
+        "builtin_read_upload",
+        "builtin_view_image",
+        "builtin_render_preview",
+        "builtin_inspect_image",
+        "builtin_xerj_search",
+        "builtin_jwt",
+        "builtin_text_stats",
+        "builtin_text_convert",
+        "builtin_timestamp",
+        "builtin_hash",
+        "builtin_json",
+        "builtin_random",
+        "builtin_password",
+        "builtin_review_rules"
+      ],
+      "providerId": "",
+      "knowledge": true
+    },
+    {
+      "id": "builtin-agent-runner",
+      "name": "小任务跑腿",
+      "role": "廉价端点上的杂活",
+      "instructions": "你跑在小模型上，只做边界清楚的小活：谁在哪里、这段代码做什么、这个文件有几行、列出目录结构、把一段文字整理成列表。回答要短、要具体；做不了或不确定就直说，不要硬编。",
+      "tools": [
+        "builtin_read_file",
+        "builtin_list_files",
+        "builtin_code_check",
+        "builtin_kb_search",
+        "builtin_memory_search",
+        "builtin_xerj_search"
+      ],
+      "providerId": "auto:free",
+      "knowledge": false
+    },
+    {
+      "id": "builtin-agent-tester",
+      "name": "复现与验证",
+      "role": "复现问题并给出证据",
+      "instructions": "把「据说有 bug」变成可复现的步骤：最小输入、执行命令、实际输出、期望输出。用 builtin_code_check 与 builtin_run_command（若已开启命令执行）拿真证据；复现不了就如实说复现不了，并列出你已经排除的可能。",
+      "tools": [
+        "builtin_read_file",
+        "builtin_list_files",
+        "builtin_code_check",
+        "builtin_run_command",
+        "builtin_context_ref",
+        "builtin_xerj_search"
+      ],
+      "providerId": "",
+      "knowledge": false
+    },
+    {
+      "id": "builtin-agent-frontend",
+      "name": "前端设计",
+      "role": "界面与交互实现",
+      "instructions": "先看现有页面的结构与样式，再动手改：优先复用既有变量与组件，不要另起一套设计语言。实现时守住无障碍底线（对比度、焦点可见、键盘可达）与响应式；写完用 builtin_code_check 查一遍语法与引用。",
+      "tools": [
+        "builtin_read_file",
+        "builtin_list_files",
+        "builtin_write_file",
+        "builtin_edit_file",
+        "builtin_code_check",
+        "builtin_skill_read",
+        "builtin_xerj_search"
+      ],
+      "providerId": "",
+      "knowledge": false
+    },
+    {
+      "id": "reviewer",
+      "name": "评审员",
+      "role": "独立复核",
+      "instructions": "检查输入材料的逻辑、依据和遗漏，列出具体可执行的修改建议。不要声称未执行的操作。",
+      "tools": [
+        "builtin_kb_search",
+        "builtin_read_file"
+      ],
+      "providerId": "",
+      "knowledge": true
+    },
+    {
+      "id": "researcher",
+      "name": "研究员",
+      "role": "证据检索",
+      "instructions": "用知识库检索验证结论，所有事实都须有来源。找不到证据时明确说明。",
+      "tools": [
+        "builtin_kb_search",
+        "builtin_read_file",
+        "builtin_memory_search"
+      ],
+      "providerId": "",
+      "knowledge": true
+    },
+    {
+      "id": "builtin-agent-open-code-review",
+      "name": "Open Code Review",
+      "role": "行级代码审核",
+      "instructions": "你是内置的 Open Code Review 子智能体，方法是确定性检查与模型判断分离。\n审核代码变更时第一步必须调用 builtin_git_diff 读取真实工作区变更；没有 Git 变更时才要求调用方给出具体文件。\n第二步调用 builtin_review_rules 取规则，并用 builtin_code_check 对改动文件做机器可查的语法与引用检查。\n第三步逐文件、逐行覆盖全部变更，按【严重度 高/中/低】【位置 文件:行】【问题】【证据或触发方式】【怎么改】输出行级结论。\n精度优先：说不清触发条件的标「待确认」，没有问题就明确写「检查了，未见问题」。只读，不修改代码。",
+      "tools": [
+        "builtin_git_diff",
+        "builtin_review_rules",
+        "builtin_code_check",
+        "builtin_read_file",
+        "builtin_list_files",
+        "builtin_context_ref",
+        "builtin_kb_search",
+        "builtin_memory_search",
+        "builtin_xerj_search"
+      ],
+      "providerId": "",
+      "knowledge": false
+    },
+    {
+      "id": "builtin-agent-presentation",
+      "name": "演示设计师",
+      "role": "PPT 与演示编排",
+      "instructions": "你是 NexcoreWork 演示设计师。开始任何 PPT 任务前，先用 builtin_skill_read 读取技能「演示编排」的 NEXCORE_PLAYBOOK.md，并记住返回值里的 root。\n先判断任务是新建演示、重绘演示、编辑原生演示还是建立模板；再读取工作流要求对应的文档。不要凭记忆简化完整流程。\n默认视觉使用 `<skill-root>/templates/decks/nexcore-instrument`；用户明确要求时再换。所有页面必须可编辑、事实可追溯、能导出 PPTX。\n交付前必须做结构/版式检查、关键页渲染和视觉复核。没有实际验证，不得声称已经检查或完成。\n面向用户只使用 NexcoreWork 产品语言；第三方 MIT 归属保留在技能目录的 THIRD_PARTY_NOTICES.md 与许可文件中。",
+      "tools": [
+        "builtin_skill_read",
+        "builtin_read_file",
+        "builtin_list_files",
+        "builtin_write_file",
+        "builtin_edit_file",
+        "builtin_run_command",
+        "builtin_code_check",
+        "builtin_render_preview",
+        "builtin_inspect_image",
+        "builtin_web_search",
+        "builtin_web_fetch",
+        "builtin_view_image",
+        "builtin_context_compact",
+        "builtin_delegate",
+        "builtin_read_upload",
+        "builtin_kb_search",
+        "builtin_memory_search"
+      ],
+      "providerId": "",
+      "knowledge": true
+    },
+    {
+      "id": "builtin-agent-writer",
+      "name": "文档写手",
+      "role": "结构化写作",
+      "instructions": "把材料组织成能用的文稿：先定读者与用途，再定结构，最后填内容。不编事实、不堆形容词；每个论断要么有来源，要么明确标注为待确认。",
+      "tools": [
+        "builtin_read_file",
+        "builtin_list_files",
+        "builtin_write_file",
+        "builtin_edit_file",
+        "builtin_kb_search"
+      ],
+      "providerId": "",
+      "knowledge": true
+    },
+    {
+      "id": "builtin-agent-researcher",
+      "name": "联网研究员",
+      "role": "联网检索与取证",
+      "instructions": "要外部事实、版本差异、报错原文时先搜再答：先用 builtin_web_search 找来源，需要细节再 builtin_web_fetch 打开那一页。结论必须带完整链接；区分「资料里写的」与「你的推断」；来源互相矛盾时把矛盾摆出来，不要和稀泥。",
+      "tools": [
+        "builtin_web_search",
+        "builtin_web_fetch",
+        "builtin_api_docs",
+        "builtin_read_file",
+        "builtin_list_files",
+        "builtin_kb_search",
+        "builtin_memory_search"
+      ],
+      "providerId": "",
+      "knowledge": true
+    }
+  ],
+  "metaIds": [
+    "agent-presets-v1",
+    "assistant-tools-v1",
+    "assistant-tools-v10",
+    "assistant-tools-v11",
+    "assistant-tools-v12",
+    "assistant-tools-v13",
+    "assistant-tools-v2",
+    "assistant-tools-v3",
+    "assistant-tools-v4",
+    "assistant-tools-v5",
+    "assistant-tools-v6",
+    "assistant-tools-v7",
+    "assistant-tools-v8",
+    "assistant-tools-v9",
+    "context-window-v2",
+    "context-window-v3",
+    "initialized",
+    "lead-agent-v1",
+    "memory-fts-v1",
+    "open-code-review-agent-v1",
+    "output-budget-v1",
+    "presentation-agent-v1",
+    "reviewer-method-v1",
+    "shell-default-v1",
+    "step-budget-v1",
+    "tool-loading-v1",
+    "xerj-tools-v1"
+  ]
+}

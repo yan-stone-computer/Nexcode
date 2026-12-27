@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#121315">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NexCode">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <title>安装 NexCode 手机端</title>
+  <style>
+    :root{color-scheme:dark;--bg:#121315;--panel:#1c1d20;--line:#35363a;--text:#f6f6f4;--muted:#b9babf;--accent:#f6f6f4}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(circle at 85% 0%,#28292c 0,transparent 38%),var(--bg);color:var(--text);font-family:"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}
+    main{width:min(680px,100%);margin:auto;padding:max(28px,env(safe-area-inset-top)) 20px max(32px,env(safe-area-inset-bottom))}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--accent);font:600 12px/1 "JetBrains Mono",Consolas,monospace;letter-spacing:2px}
+    .brand img{width:34px;height:34px;border-radius:9px}
+    .hero{margin-top:34px}
+    .eyebrow{color:var(--accent);font-size:12px;letter-spacing:2px}
+    h1{max-width:560px;margin:10px 0 14px;font-size:clamp(30px,9vw,48px);line-height:1.08;letter-spacing:-1.4px}
+    .lead{margin:0;color:var(--muted);font-size:15px;line-height:1.8}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+    button,a.action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:12px;background:#252629;color:var(--text);font:600 13px/1 inherit;text-decoration:none}
+    button{border-color:transparent;background:var(--accent);color:#121315;cursor:pointer}
+    button:disabled{opacity:.55;cursor:default}
+    #installStatus{min-height:22px;margin:12px 0 0;color:var(--muted);font-size:12px;line-height:1.7}
+    .steps{margin-top:28px;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
+    .step{padding:18px;border-top:1px solid var(--line)}
+    .step:first-child{border-top:0}
+    .step strong{display:block;margin-bottom:6px;font-size:14px}
+    .step p{margin:0;color:var(--muted);font-size:13px;line-height:1.75}
+    .notice{margin-top:16px;padding:14px 16px;border-left:3px solid var(--accent);border-radius:8px;background:#26272a;color:var(--muted);font-size:12px;line-height:1.75}
+    .footer{margin-top:26px;color:#a3a4a9;font-size:11px;text-align:center}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand"><img src="/logo.svg" alt="">NexCode</div>
+    <section class="hero">
+      <div class="eyebrow">MOBILE CONTROL</div>
+      <h1>把工作台装到手机主屏幕</h1>
+      <p class="lead">安装后可以发任务、查看执行过程和审批。模型、文件与终端仍在电脑上运行，不会复制到手机。</p>
+      <div class="actions">
+        <button id="installButton" hidden>安装到手机</button>
+        <a class="action" href="/">打开工作台</a>
+      </div>
+      <p id="installStatus" role="status">正在检查安装条件…</p>
+    </section>
+    <section class="steps">
+      <div class="step">
+        <strong>Android</strong>
+        <p>使用 Chrome 打开本页，点“安装到手机”；没有弹出按钮时，打开右上角菜单选择“安装应用”或“添加到主屏幕”。</p>
+      </div>
+      <div class="step">
+        <strong>iPhone / iPad</strong>
+        <p>使用 Safari 打开本页，点分享按钮，再选择“添加到主屏幕”，最后点“添加”。iOS 16.4 及以上才支持锁屏通知。</p>
+      </div>
+      <div class="step">
+        <strong>安装后配对</strong>
+        <p>从主屏幕打开 NexCode，可选择扫描电脑“手机控制”页面的连接二维码，或粘贴电脑端复制的完整配对信息。</p>
+      </div>
+    </section>
+    <div class="notice">当前页面必须通过可信 HTTPS 打开。普通局域网 HTTP 只能临时使用网页，无法安装 PWA，也无法启用锁屏通知。</div>
+    <div class="footer">NexCode · 本地优先的智能体工作台</div>
+  </main>
+  <script src="/install.js" defer></script>
+</body>
+</html>

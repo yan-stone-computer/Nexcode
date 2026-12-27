@@ -1,0 +1,32 @@
+[package]
+name = "core-runtime-rs"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+async-trait = "0.1"
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+chrono-tz = "0.10"
+core-store-rs = { path = "../core-store-rs" }
+encoding_rs = "0.8"
+futures-util = "0.3"
+getrandom = "0.4"
+iana-time-zone = "0.1"
+md-5 = "0.10"
+percent-encoding = "2"
+regex = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+sha1 = "0.10"
+tokio = { version = "1", features = ["io-util", "macros", "net", "process", "time"] }
+unicode-normalization = "0.1"
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[workspace]

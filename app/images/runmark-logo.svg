@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Runmark</title>
+  <rect x="4" y="4" width="120" height="120" rx="29" fill="#111113"/>
+  <path fill="#fafafa" d="M32 39a8 8 0 0 1 8-8h47a8 8 0 0 1 8 8v12L68 78 54 64a7 7 0 0 0-10 10l17 17H40a8 8 0 0 1-8-8Z"/>
+  <path fill="#fafafa" d="M95 68v15a8 8 0 0 1-8 8H72Z"/>
+</svg>
