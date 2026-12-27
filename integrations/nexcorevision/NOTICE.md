@@ -1,7 +1,7 @@
 # NexcoreVision integration
 
 The TypeScript visual-evidence pipeline in this directory is vendored from
-[`yan-stone-computer/NexcoreVision`](https://github.com/yan-stone-computer/NexcoreVision)
+[`yan-stone-computer/NexcoreVision`](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreVision)
 at commit `b8fa979` (2026-10-30).
 
 It is distributed under the MIT License in `LICENSE`. The wrapper in

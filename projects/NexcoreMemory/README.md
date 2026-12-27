@@ -5,17 +5,16 @@
 ### “AI 还记得”不是证据。  
 ### “它为什么想起这条、来自哪里”，才是。
 
-[![test](https://github.com/yan-stone-computer/NexcoreMemory/actions/workflows/test.yml/badge.svg)](https://github.com/yan-stone-computer/NexcoreMemory/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0ea5a6.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933.svg)](https://nodejs.org/)
 [![SQLite FTS5](https://img.shields.io/badge/SQLite-FTS5-003b57.svg)](https://sqlite.org/fts5.html)
 [![Dependencies](https://img.shields.io/badge/runtime_dependencies-0-2563eb.svg)](package.json)
 
-![NexcoreWork memory architecture](https://cdn.jsdelivr.net/gh/yan-stone-computer/NexcoreMemory@main/docs/memory-architecture.png)
+![NexcoreWork memory architecture](https://raw.githubusercontent.com/yan-stone-computer/Nexcode/main/projects/NexcoreMemory/docs/memory-architecture.png)
 
 ### From the running product
 
-![NexcoreWork long-term memory](https://cdn.jsdelivr.net/gh/yan-stone-computer/NexcoreMemory@main/docs/product-memory.webp)
+![NexcoreWork long-term memory](https://raw.githubusercontent.com/yan-stone-computer/Nexcode/main/projects/NexcoreMemory/docs/product-memory.webp)
 
 这不是一张“记忆示意图”：记录、层级、来源、置信度与提炼日志都来自真实本地数据库。
 
@@ -74,8 +73,8 @@ Score =
 ## 30 秒跑起来
 
 ```bash
-git clone https://github.com/yan-stone-computer/NexcoreMemory.git
-cd NexcoreMemory
+git clone https://github.com/yan-stone-computer/Nexcode.git
+cd Nexcode/projects/NexcoreMemory
 npm install
 npm run check
 ```
@@ -182,11 +181,11 @@ const result = rankMemories(question, candidates, paths);
 
 ## 与开放栈组合
 
-- [nexcore-context-governor](https://github.com/yan-stone-computer/nexcore-context-governor)
-- [NexcoreFileRead](https://github.com/yan-stone-computer/NexcoreFileRead)
-- [NexcoreVision](https://github.com/yan-stone-computer/NexcoreVision)
-- [NexcoreToolGuard](https://github.com/yan-stone-computer/NexcoreToolGuard)
-- [NexcoreAgent](https://github.com/yan-stone-computer/NexcoreAgent)
+- [nexcore-context-governor](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/nexcore-context-governor)
+- [NexcoreFileRead](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreFileRead)
+- [NexcoreVision](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreVision)
+- [NexcoreToolGuard](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreToolGuard)
+- [NexcoreAgent](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreAgent)
 
 ## License
 

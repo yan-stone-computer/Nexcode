@@ -123,8 +123,8 @@ OCR 失败，VLM 仍可工作；VLM 失败，OCR 和 CNN 仍保留；CNN 不可�
 ## 跑起来
 
 ```bash
-git clone https://github.com/yan-stone-computer/NexcoreVision.git
-cd NexcoreVision
+git clone https://github.com/yan-stone-computer/Nexcode.git
+cd Nexcode/projects/NexcoreVision
 npm test
 npm run cli -- screenshot.png --deep
 ```
@@ -155,6 +155,6 @@ npm run cli -- screenshot.png --deep \
 
 如果你也在做 Agent、自动化测试、UI 审查、文档理解或多模态 RAG，欢迎拿它跑一组真实图片，提交 issue 或 benchmark。
 
-**仓库：** https://github.com/yan-stone-computer/NexcoreVision
+**仓库：** https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreVision
 
 MIT License.

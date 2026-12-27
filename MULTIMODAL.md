@@ -50,7 +50,7 @@ python scripts/install.py --target workbuddy
 ## Visual evidence architecture
 
 The primary vision path is the bundled **NexcoreVision evidence architecture**:
-the [NexcoreVision](https://github.com/yan-stone-computer/NexcoreVision) pipeline.
+the [NexcoreVision](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreVision) pipeline.
 The downstream text model does not receive the raw image by default. It receives
 a bounded evidence report with OCR, CNN detections, and vision-model claims kept
 separate.

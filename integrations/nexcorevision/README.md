@@ -5,17 +5,16 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-0ea5a6.svg)](LICENSE)
 [![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-339933.svg)](https://nodejs.org/)
 [![Local first](https://img.shields.io/badge/local--first-images%20stay%20local-2563eb.svg)](#privacy-and-security)
-[![test](https://github.com/yan-stone-computer/NexcoreVision/actions/workflows/test.yml/badge.svg)](https://github.com/yan-stone-computer/NexcoreVision/actions/workflows/test.yml)
 
 NexcoreVision is a small, inspectable visual-evidence layer for text-first AI agents. It runs **OCR**, optional **local CNN inference**, and an **independent vision model** in parallel, then gives the downstream language model a bounded Markdown report with sources kept separate.
 
 The project exists for one reason: passing raw image payloads into a chat model is expensive, fragile, and often impossible under a 16K or 32K context window. A screenshot can contain a few hundred useful words and several megabytes of pixels. NexcoreVision extracts the useful evidence first.
 
-![NexcoreVision evidence pipeline](https://cdn.jsdelivr.net/gh/yan-stone-computer/NexcoreVision@main/docs/vision-evidence.png)
+![NexcoreVision evidence pipeline](https://raw.githubusercontent.com/yan-stone-computer/Nexcode/main/projects/NexcoreVision/docs/vision-evidence.png)
 
 ### From the running product
 
-![NexcoreWork visual self-check](https://cdn.jsdelivr.net/gh/yan-stone-computer/NexcoreVision@main/docs/product-visual-check.webp)
+![NexcoreWork visual self-check](https://raw.githubusercontent.com/yan-stone-computer/Nexcode/main/projects/NexcoreVision/docs/product-visual-check.webp)
 
 The screenshot is not a concept: the execution trace, rendered SVG, visual review table and correction reason all came from a real local run.
 **[Read the launch story: “我把 AI 的‘眼睛’拆成了三块，上下文终于不炸了” →](docs/launch.md)**
@@ -49,8 +48,8 @@ Requirements:
 - Optional: Python 3 + `torch`, `torchvision`, `Pillow` for local CNN analysis
 
 ```bash
-git clone https://github.com/yan-stone-computer/NexcoreVision.git
-cd NexcoreVision
+git clone https://github.com/yan-stone-computer/Nexcode.git
+cd Nexcode/projects/NexcoreVision
 
 # OCR only
 npm run cli -- screenshot.png

@@ -12,7 +12,7 @@ NexcoreWork 第三方组件与资源说明
   lucide-react 1.45.0                  ISC License          https://lucide.dev
   pdf-lib 1.17.1                       MIT License          https://pdf-lib.js.org
   pdfjs-dist 6.3.289                   Apache License 2.0   https://mozilla.github.io/pdf.js/
-  NexcoreCtrlComputer 0.2.0            MIT License          https://github.com/yan-stone-computer/NexcoreCtrlComputer
+  NexcoreCtrlComputer 0.2.0            MIT License          https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreCtrlComputer
   agent-desktop 1.2.0                  Apache License 2.0   https://github.com/vercel-labs/agent-desktop
   agent-browser 0.42.0                 Apache License 2.0   https://github.com/vercel-labs/agent-browser
 

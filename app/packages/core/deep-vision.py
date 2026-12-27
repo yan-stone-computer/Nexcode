@@ -2,7 +2,7 @@
 """Local CNN evidence using pretrained torchvision models.
 
 Adapted from NexcoreVision (MIT):
-https://github.com/yan-stone-computer/NexcoreVision/blob/main/src/deep_vision.py
+https://github.com/yan-stone-computer/Nexcode/blob/main/projects/NexcoreVision/src/deep_vision.py
 
 The first run downloads pretrained weights into the standard torch cache.
 Images never leave the machine.

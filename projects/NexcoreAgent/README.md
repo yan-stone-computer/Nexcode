@@ -5,16 +5,15 @@
 ### 大多数 Agent 框架只负责把模型和工具接起来。  
 ### 这个框架负责让一次执行看得见、拦得住、追得回。
 
-[![test](https://github.com/yan-stone-computer/NexcoreAgent/actions/workflows/test.yml/badge.svg)](https://github.com/yan-stone-computer/NexcoreAgent/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0ea5a6.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933.svg)](https://nodejs.org/)
 [![Dependencies](https://img.shields.io/badge/runtime_dependencies-0-2563eb.svg)](package.json)
 
-![NexcoreAgent composition](https://cdn.jsdelivr.net/gh/yan-stone-computer/NexcoreAgent@main/docs/framework.png)
+![NexcoreAgent composition](https://raw.githubusercontent.com/yan-stone-computer/Nexcode/main/projects/NexcoreAgent/docs/framework.png)
 
 ### From the running product
 
-![NexcoreWork execution and self-check](https://cdn.jsdelivr.net/gh/yan-stone-computer/NexcoreAgent@main/docs/product-execution.webp)
+![NexcoreWork execution and self-check](https://raw.githubusercontent.com/yan-stone-computer/Nexcode/main/projects/NexcoreAgent/docs/product-execution.webp)
 
 这不是概念稿：右侧运行状态、工具调用、文件产出与自检表都来自 NexcoreWork 的真实执行记录。
 
@@ -59,8 +58,8 @@ NexcoreAgent 不替你实现 OCR、数据库或权限系统。它把这些边界
 ## 30 秒看懂
 
 ```bash
-git clone https://github.com/yan-stone-computer/NexcoreAgent.git
-cd NexcoreAgent
+git clone https://github.com/yan-stone-computer/Nexcode.git
+cd Nexcode/projects/NexcoreAgent
 npm install
 npm run check
 ```
@@ -114,11 +113,11 @@ const result = await agent.run({
 
 NexcoreAgent 是框架层，不复制底层实现：
 
-- [nexcore-context-governor](https://github.com/yan-stone-computer/nexcore-context-governor)
-- [NexcoreMemory](https://github.com/yan-stone-computer/NexcoreMemory)
-- [NexcoreFileRead](https://github.com/yan-stone-computer/NexcoreFileRead)
-- [NexcoreVision](https://github.com/yan-stone-computer/NexcoreVision)
-- [NexcoreToolGuard](https://github.com/yan-stone-computer/NexcoreToolGuard)
+- [nexcore-context-governor](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/nexcore-context-governor)
+- [NexcoreMemory](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreMemory)
+- [NexcoreFileRead](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreFileRead)
+- [NexcoreVision](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreVision)
+- [NexcoreToolGuard](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreToolGuard)
 
 整套能力在 [NexcoreWork](https://github.com/yan-stone-computer/nexcorework-site)
 中运行，并通过 189 项集成测试和 85 项浏览器验收。

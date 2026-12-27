@@ -5,16 +5,15 @@
 ### 把 PDF 丢给 Agent 时，丢掉的往往不只是版式。  
 ### 公式、图片、链接和扫描件正文，也可能一起消失。
 
-[![test](https://github.com/yan-stone-computer/NexcoreFileRead/actions/workflows/test.yml/badge.svg)](https://github.com/yan-stone-computer/NexcoreFileRead/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0ea5a6.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab.svg)](https://python.org/)
 [![Local](https://img.shields.io/badge/files-stay%20local-2563eb.svg)](#privacy-and-boundaries)
 
-![NexcoreFileRead pipeline](https://cdn.jsdelivr.net/gh/yan-stone-computer/NexcoreFileRead@main/docs/file-read-flow.png)
+![NexcoreFileRead pipeline](https://raw.githubusercontent.com/yan-stone-computer/Nexcode/main/projects/NexcoreFileRead/docs/file-read-flow.png)
 
 ### From the running product
 
-![NexcoreWork local document tools](https://cdn.jsdelivr.net/gh/yan-stone-computer/NexcoreFileRead@main/docs/product-tools.webp)
+![NexcoreWork local document tools](https://raw.githubusercontent.com/yan-stone-computer/Nexcode/main/projects/NexcoreFileRead/docs/product-tools.webp)
 
 真实产品把文档解析入口放在本机工具箱与对话上传中，不要求用户离开工作区另开网页转换。
 
@@ -60,8 +59,8 @@ PDF / 扫描件 / 公式 / 内嵌图片 / 复杂 Office
 ## 30 秒启动
 
 ```bash
-git clone https://github.com/yan-stone-computer/NexcoreFileRead.git
-cd NexcoreFileRead
+git clone https://github.com/yan-stone-computer/Nexcode.git
+cd Nexcode/projects/NexcoreFileRead
 python -m pip install -r requirements.txt
 python launcher.py
 ```
@@ -126,11 +125,11 @@ python -m unittest discover -s tests -v
 
 ## 与 Nexcore 开放栈的关系
 
-- [nexcore-context-governor](https://github.com/yan-stone-computer/nexcore-context-governor)
-- [NexcoreMemory](https://github.com/yan-stone-computer/NexcoreMemory)
-- [NexcoreVision](https://github.com/yan-stone-computer/NexcoreVision)
-- [NexcoreToolGuard](https://github.com/yan-stone-computer/NexcoreToolGuard)
-- [NexcoreAgent](https://github.com/yan-stone-computer/NexcoreAgent)
+- [nexcore-context-governor](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/nexcore-context-governor)
+- [NexcoreMemory](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreMemory)
+- [NexcoreVision](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreVision)
+- [NexcoreToolGuard](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreToolGuard)
+- [NexcoreAgent](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreAgent)
 
 ## 来源与许可
 

@@ -185,8 +185,8 @@ nexcore program run browser.fill '{"value":"Ada"}'
 ## 三步跑起来
 
 ```bash
-git clone https://github.com/yan-stone-computer/NexcoreCtrlComputer.git
-cd NexcoreCtrlComputer
+git clone https://github.com/yan-stone-computer/Nexcode.git
+cd Nexcode/projects/NexcoreCtrlComputer
 npm install
 npm link
 npm install -g agent-desktop agent-browser

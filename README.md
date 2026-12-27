@@ -27,13 +27,13 @@ npm run web
 
 | 项目 | 能力 | 应用入口或官网 | 合并基线 |
 | --- | --- | --- | --- |
-| [NexcoreAgent](projects/NexcoreAgent/) | 智能体框架 | [应用内对应入口](app/packages/core/runtime.ts) | [c3114ba](https://github.com/yan-stone-computer/NexcoreAgent/commit/c3114bad5ac05147bce5c8f26c786118b6a1281f) |
-| [NexcoreCtrlComputer](projects/NexcoreCtrlComputer/) | 电脑控制与可验证回执 | [应用内对应入口](app/packages/ctrlcomputer) | [7a6efdf](https://github.com/yan-stone-computer/NexcoreCtrlComputer/commit/7a6efdf01a3a5c9dbad00b51d309aded0e4f47fb) |
-| [NexcoreFileRead](projects/NexcoreFileRead/) | 本地文档解析 | [应用内对应入口](app/packages/core/file-read.ts) | [ce7d9b3](https://github.com/yan-stone-computer/NexcoreFileRead/commit/ce7d9b33eabf59ce1683946385b369b98beb6bb8) |
-| [NexcoreMemory](projects/NexcoreMemory/) | 持久记忆与检索 | [应用内对应入口](app/packages/core/memory.ts) | [154a173](https://github.com/yan-stone-computer/NexcoreMemory/commit/154a1737caa96a229768d7abf66c29d4a927949e) |
-| [NexcoreToolGuard](projects/NexcoreToolGuard/) | 工具审批、预算与失败熔断 | [应用内对应入口](app/packages/core/runtime.ts) | [6175399](https://github.com/yan-stone-computer/NexcoreToolGuard/commit/61753990bc6a1a2eb6e1cf425e2e78a712b8896f) |
-| [NexcoreVision](projects/NexcoreVision/) | OCR、CNN 和视觉模型证据 | [应用内对应入口](app/packages/core/vision.ts) | [b8fa979](https://github.com/yan-stone-computer/NexcoreVision/commit/b8fa979a053c38a7e7e983567ad03f12aff37c06) |
-| [nexcore-context-governor](projects/nexcore-context-governor/) | 上下文预算和压缩 | [应用内对应入口](app/packages/context) | [b4a86f9](https://github.com/yan-stone-computer/nexcore-context-governor/commit/b4a86f9a1aed8ed63eb89b5d46555bd89738daee) |
+| [NexcoreAgent](projects/NexcoreAgent/) | 智能体框架 | [应用内对应入口](app/packages/core/runtime.ts) | `c3114bad5ac05147bce5c8f26c786118b6a1281f` |
+| [NexcoreCtrlComputer](projects/NexcoreCtrlComputer/) | 电脑控制与可验证回执 | [应用内对应入口](app/packages/ctrlcomputer) | `7a6efdf01a3a5c9dbad00b51d309aded0e4f47fb` |
+| [NexcoreFileRead](projects/NexcoreFileRead/) | 本地文档解析 | [应用内对应入口](app/packages/core/file-read.ts) | `ce7d9b33eabf59ce1683946385b369b98beb6bb8` |
+| [NexcoreMemory](projects/NexcoreMemory/) | 持久记忆与检索 | [应用内对应入口](app/packages/core/memory.ts) | `154a1737caa96a229768d7abf66c29d4a927949e` |
+| [NexcoreToolGuard](projects/NexcoreToolGuard/) | 工具审批、预算与失败熔断 | [应用内对应入口](app/packages/core/runtime.ts) | `61753990bc6a1a2eb6e1cf425e2e78a712b8896f` |
+| [NexcoreVision](projects/NexcoreVision/) | OCR、CNN 和视觉模型证据 | [应用内对应入口](app/packages/core/vision.ts) | `b8fa979a053c38a7e7e983567ad03f12aff37c06` |
+| [nexcore-context-governor](projects/nexcore-context-governor/) | 上下文预算和压缩 | [应用内对应入口](app/packages/context) | `b4a86f9a1aed8ed63eb89b5d46555bd89738daee` |
 | [NexCode 官网](website/) | 静态官网、Android 下载说明与资源 | [正式站点](https://yan-stone-computer.github.io/nexcorework-site/) | [6d51a9d](https://github.com/yan-stone-computer/nexcorework-site/commit/6d51a9dfad892120f4307c0fdf017e8a77cc375d) |
 
 ## 发布边界

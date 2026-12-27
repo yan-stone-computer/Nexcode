@@ -5,16 +5,15 @@
 ### 你批准的是“写这个文件”。  
 ### 不是“这个工具以后随便用”。
 
-[![test](https://github.com/yan-stone-computer/NexcoreToolGuard/actions/workflows/test.yml/badge.svg)](https://github.com/yan-stone-computer/NexcoreToolGuard/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0ea5a6.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933.svg)](https://nodejs.org/)
 [![Dependencies](https://img.shields.io/badge/runtime_dependencies-0-2563eb.svg)](package.json)
 
-![Tool call guard flow](https://cdn.jsdelivr.net/gh/yan-stone-computer/NexcoreToolGuard@main/docs/guard-flow.png)
+![Tool call guard flow](https://raw.githubusercontent.com/yan-stone-computer/Nexcode/main/projects/NexcoreToolGuard/docs/guard-flow.png)
 
 ### From the running product
 
-![NexcoreWork capability registry](https://cdn.jsdelivr.net/gh/yan-stone-computer/NexcoreToolGuard@main/docs/product-capabilities.webp)
+![NexcoreWork capability registry](https://raw.githubusercontent.com/yan-stone-computer/Nexcode/main/projects/NexcoreToolGuard/docs/product-capabilities.webp)
 
 真实能力目录里，每个工具的来源、作用域、风险与健康度都在同一张表，执行前会经过 guard 决策。
 
@@ -40,8 +39,8 @@ NexcoreToolGuard 是 AI 工具调用的策略层。它不执行工具，也不�
 ## 30 秒验证
 
 ```bash
-git clone https://github.com/yan-stone-computer/NexcoreToolGuard.git
-cd NexcoreToolGuard
+git clone https://github.com/yan-stone-computer/Nexcode.git
+cd Nexcode/projects/NexcoreToolGuard
 npm install
 npm run check
 ```
@@ -103,15 +102,15 @@ sha256("write_file" + canonical(arguments))
 ## 与 Agent 框架组合
 
 NexcoreToolGuard 可以作为
-[NexcoreAgent](https://github.com/yan-stone-computer/NexcoreAgent) 的 `ApprovalPort` 决策层，
+[NexcoreAgent](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreAgent) 的 `ApprovalPort` 决策层，
 也可以单独嵌入其他 tool-calling loop。
 
 它和以下开放模块共享同一套设计原则：
 
-- [nexcore-context-governor](https://github.com/yan-stone-computer/nexcore-context-governor)
-- [NexcoreMemory](https://github.com/yan-stone-computer/NexcoreMemory)
-- [NexcoreFileRead](https://github.com/yan-stone-computer/NexcoreFileRead)
-- [NexcoreVision](https://github.com/yan-stone-computer/NexcoreVision)
+- [nexcore-context-governor](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/nexcore-context-governor)
+- [NexcoreMemory](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreMemory)
+- [NexcoreFileRead](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreFileRead)
+- [NexcoreVision](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreVision)
 
 ## 边界
 

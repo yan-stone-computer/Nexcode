@@ -5,16 +5,15 @@
 ### 长任务不是“窗口不够大”。  
 ### 真正的问题是：超限时，谁决定先丢什么？
 
-[![test](https://github.com/yan-stone-computer/nexcore-context-governor/actions/workflows/test.yml/badge.svg)](https://github.com/yan-stone-computer/nexcore-context-governor/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0ea5a6.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933.svg)](https://nodejs.org/)
 [![Dependencies](https://img.shields.io/badge/runtime_dependencies-0-2563eb.svg)](package.json)
 
-![Four-block context governance](https://cdn.jsdelivr.net/gh/yan-stone-computer/nexcore-context-governor@main/docs/context-governor.png)
+![Four-block context governance](https://raw.githubusercontent.com/yan-stone-computer/Nexcode/main/projects/nexcore-context-governor/docs/context-governor.png)
 
 ### From the running product
 
-![NexcoreWork execution trace](https://cdn.jsdelivr.net/gh/yan-stone-computer/nexcore-context-governor@main/docs/product-execution.webp)
+![NexcoreWork execution trace](https://raw.githubusercontent.com/yan-stone-computer/Nexcode/main/projects/nexcore-context-governor/docs/product-execution.webp)
 
 右侧预算、执行步骤和自检结果来自真实运行；上下文治理不是一套离线示意，而是每次模型请求前的固定步骤。
 
@@ -61,8 +60,8 @@ provider-independent TypeScript 核心，不依赖模型 SDK。
 ## 30 秒验证
 
 ```bash
-git clone https://github.com/yan-stone-computer/nexcore-context-governor.git
-cd nexcore-context-governor
+git clone https://github.com/yan-stone-computer/Nexcode.git
+cd Nexcode/projects/nexcore-context-governor
 npm install
 npm run check
 ```
@@ -120,11 +119,11 @@ if (result.rejected) {
 
 ## 与开放栈组合
 
-- [NexcoreMemory](https://github.com/yan-stone-computer/NexcoreMemory)
-- [NexcoreFileRead](https://github.com/yan-stone-computer/NexcoreFileRead)
-- [NexcoreVision](https://github.com/yan-stone-computer/NexcoreVision)
-- [NexcoreToolGuard](https://github.com/yan-stone-computer/NexcoreToolGuard)
-- [NexcoreAgent](https://github.com/yan-stone-computer/NexcoreAgent)
+- [NexcoreMemory](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreMemory)
+- [NexcoreFileRead](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreFileRead)
+- [NexcoreVision](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreVision)
+- [NexcoreToolGuard](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreToolGuard)
+- [NexcoreAgent](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreAgent)
 
 ## License
 

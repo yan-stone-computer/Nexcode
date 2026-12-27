@@ -349,11 +349,11 @@ docs                技术报告、资源清单、架构审计与竞赛材料
 
 主要模块与参考：
 
-- [NexcoreMemory](https://github.com/yan-stone-computer/NexcoreMemory)：FTS5 候选、图谱扩展、混合评分、MMR、遗忘和项目记忆真源。
-- [NexcoreToolGuard](https://github.com/yan-stone-computer/NexcoreToolGuard)：工具风险分级、内容绑定审批、调用上限、脱敏和失败熔断。
-- [NexcoreAgent](https://github.com/yan-stone-computer/NexcoreAgent)：组合文件、记忆、上下文、视觉、审批与运行轨迹的薄编排框架。
-- [NexcoreVision](https://github.com/yan-stone-computer/NexcoreVision)：视觉证据链。
-- [NexcoreFileRead](https://github.com/yan-stone-computer/NexcoreFileRead)：PDF、Office、图片、HTML 与数据文件的本地读取链路。
+- [NexcoreMemory](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreMemory)：FTS5 候选、图谱扩展、混合评分、MMR、遗忘和项目记忆真源。
+- [NexcoreToolGuard](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreToolGuard)：工具风险分级、内容绑定审批、调用上限、脱敏和失败熔断。
+- [NexcoreAgent](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreAgent)：组合文件、记忆、上下文、视觉、审批与运行轨迹的薄编排框架。
+- [NexcoreVision](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreVision)：视觉证据链。
+- [NexcoreFileRead](https://github.com/yan-stone-computer/Nexcode/tree/main/projects/NexcoreFileRead)：PDF、Office、图片、HTML 与数据文件的本地读取链路。
 - [agent-desktop](https://github.com/vercel-labs/agent-desktop)：语义桌面观察与动作运行时。
 - [agent-browser](https://github.com/vercel-labs/agent-browser)：浏览器语义自动化运行时。
 - [Windows-MCP](https://github.com/CursorTouch/Windows-MCP)：Windows 桌面能力与交互语义参考，MIT License。
